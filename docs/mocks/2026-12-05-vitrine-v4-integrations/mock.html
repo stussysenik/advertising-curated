@@ -1,0 +1,2109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitrine — Ads that belong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F5F2;
+      --paper-warm: #F2F0EC;
+      --ink: #1C1E1B;
+      --ink-muted: #5F625D;
+      --ink-faint: #7A7D78;
+      --line: #D8D9D5;
+      --line-light: #E4E5E1;
+      --moss: #2F5C4A;
+      --moss-soft: #E7EEEA;
+      --moss-pale: #F0F5F2;
+      --white: #FDFCFB;
+      --danger: #8A4A3A;
+      --radius: 3px;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 64px;
+      --space-9: 96px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    img { display: block; max-width: 100%; }
+
+    /* Layout */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-5); }
+    .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+    .rule-light { border: 0; border-top: 1px solid var(--line-light); margin: 0; }
+
+    /* Nav */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246,245,242,0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      gap: var(--space-5);
+    }
+    .wordmark {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wordmark-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--moss);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .nav-links a:hover, .nav-links button:hover { color: var(--ink); }
+    .nav-links .active { color: var(--ink); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      font-size: 13px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .btn-primary:hover { background: #333633; }
+    .btn-ghost {
+      border-color: var(--line);
+      color: var(--ink);
+      background: transparent;
+    }
+    .btn-ghost:hover { border-color: #BFC0BC; background: var(--white); }
+    .btn-moss {
+      background: var(--moss);
+      color: #F4F7F5;
+    }
+    .btn-moss:hover { background: #264D3D; }
+    .btn-small { padding: 7px 12px; font-size: 12px; }
+
+    /* Hero */
+    .hero {
+      padding: var(--space-9) 0 var(--space-8);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-8);
+      align-items: end;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+      margin: 0 0 var(--space-5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background: var(--ink-muted);
+    }
+    h1 {
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      font-weight: 500;
+      margin: 0 0 var(--space-6);
+      max-width: 760px;
+    }
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      max-width: 560px;
+      margin: 0 0 var(--space-6);
+    }
+    .hero-actions {
+      display: flex;
+      gap: var(--space-3);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .hero-aside {
+      padding-bottom: var(--space-2);
+    }
+    .stat-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+    .stat-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line-light);
+      font-size: 13px;
+    }
+    .stat-list .label { color: var(--ink-muted); }
+    .stat-list .value { color: var(--ink); font-weight: 500; text-align: right; }
+
+    /* Sections */
+    .section {
+      padding: var(--space-8) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+      gap: var(--space-7);
+      margin-bottom: var(--space-7);
+      align-items: start;
+    }
+    .section-index {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 0 0 var(--space-3);
+      font-variant-numeric: tabular-nums;
+    }
+    h2 {
+      font-size: clamp(28px, 3.5vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 500;
+      margin: 0;
+    }
+    .section-desc {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink-muted);
+      max-width: 640px;
+      margin: 0;
+      padding-top: 6px;
+    }
+
+    /* Problem grid */
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+    .three-col .col {
+      padding: var(--space-6) var(--space-6) var(--space-5) 0;
+      margin-right: var(--space-6);
+      border-right: 1px solid var(--line-light);
+    }
+    .three-col .col:last-child {
+      border-right: 0;
+      margin-right: 0;
+      padding-right: 0;
+      padding-left: 0;
+    }
+    .three-col .col:not(:first-child) {
+      padding-left: var(--space-6);
+      margin-left: 0;
+    }
+    .col-label {
+      font-size: 13px;
+      font-weight: 500;
+      margin: 0 0 var(--space-3);
+      color: var(--ink);
+    }
+    .col p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 300px;
+    }
+    .col-num {
+      font-size: 12px;
+      color: var(--ink-faint);
+      display: block;
+      margin-bottom: var(--space-5);
+      font-variant-numeric: tabular-nums;
+    }
+    /* Solution / features */
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+    .feature {
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--line);
+    }
+    .feature-name {
+      font-size: 15px;
+      font-weight: 500;
+      margin: 0 0 var(--space-2);
+    }
+    .feature p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 320px;
+    }
+    .feature-tag {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--moss);
+      background: var(--moss-soft);
+      padding: 4px 8px;
+      border-radius: 2px;
+      margin-bottom: var(--space-4);
+      font-weight: 500;
+    }
+
+    /* How it works */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8);
+    }
+    .steps-col h3 {
+      font-size: 14px;
+      font-weight: 500;
+      margin: 0 0 var(--space-5);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .steps-col h3 span { color: var(--ink-muted); font-weight: 400; font-size: 13px; }
+    .step {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: var(--space-3);
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--line-light);
+    }
+    .step:last-child { border-bottom: 0; }
+    .step-n {
+      font-size: 12px;
+      color: var(--ink-faint);
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+    .step-title {
+      font-size: 14px;
+      font-weight: 500;
+      margin: 0 0 4px;
+    }
+    .step p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 380px;
+    }
+
+    /* Standard */
+    .standard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-8);
+      align-items: start;
+    }
+    .standard-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .standard-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line-light);
+      font-size: 14px;
+      display: flex;
+      gap: 14px;
+      align-items: baseline;
+    }
+    .standard-list li:first-child { border-top: 1px solid var(--line); }
+    .check {
+      color: var(--moss);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .standard-note {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      max-width: 420px;
+      margin: 0 0 var(--space-5);
+    }
+
+    /* View switcher (Register / Dashboard) */
+    .view-switch {
+      display: flex;
+      gap: 2px;
+      margin-bottom: var(--space-6);
+      border-bottom: 1px solid var(--line);
+    }
+    .view-tab {
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      border-bottom: 1px solid transparent;
+      margin-bottom: -1px;
+    }
+    .view-tab:hover { color: var(--ink); }
+    .view-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* App frame */
+    .app-frame {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--white);
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(28,30,27,0.04);
+    }
+    .app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-4);
+      min-height: 44px;
+      border-bottom: 1px solid var(--line);
+      background: #FBFAF8;
+      gap: var(--space-4);
+    }
+    .app-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      font-size: 12px;
+    }
+    .app-name {
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .app-name .wordmark-dot { width: 6px; height: 6px; }
+    .app-crumb { color: var(--ink-muted); }
+    .app-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .pill-green { background: var(--moss-soft); color: var(--moss); }
+    .pill-gray { background: #EFEFED; color: var(--ink-muted); }
+    .pill-amber { background: #F5F0E6; color: #7A6648; }
+
+    /* Dashboard layout */
+    .dash {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr) 280px;
+      min-height: 520px;
+    }
+    .dash-side {
+      border-right: 1px solid var(--line);
+      padding: var(--space-4) 0;
+      background: #FBFAF8;
+    }
+    .dash-side-group { padding: 0 var(--space-3); margin-bottom: var(--space-4); }
+    .dash-side-label {
+      font-size: 11px;
+      color: var(--ink-faint);
+      padding: 6px var(--space-2);
+      margin: 0;
+      font-weight: 500;
+    }
+    .dash-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px var(--space-2);
+      font-size: 12px;
+      color: var(--ink-muted);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .dash-nav-item:hover { background: #F2F1EE; color: var(--ink); }
+    .dash-nav-item.active { background: #EFEEEA; color: var(--ink); font-weight: 500; }
+    .dash-nav-count { font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+    .channel-dot {
+      width: 6px; height: 6px; border-radius: 50%; display: inline-block; margin-right: 8px; flex-shrink: 0;
+    }
+
+    .dash-main { padding: var(--space-5); min-width: 0; }
+    .dash-main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-4);
+      margin-bottom: var(--space-5);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .dash-title {
+      font-size: 18px;
+      font-weight: 500;
+      margin: 0 0 4px;
+      letter-spacing: -0.01em;
+    }
+    .dash-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Campaign list */
+    .campaign-list { list-style: none; margin: 0; padding: 0; }
+    .campaign-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) 120px 100px 90px;
+      gap: var(--space-4);
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line-light);
+      font-size: 12px;
+    }
+    .campaign-row.header {
+      font-size: 11px;
+      color: var(--ink-faint);
+      padding-top: 0;
+      padding-bottom: 10px;
+    }
+    .campaign-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 2px;
+    }
+    .campaign-meta { font-size: 11px; color: var(--ink-muted); margin: 0; }
+    .campaign-brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 28px; height: 28px;
+      border-radius: 3px;
+      background: #EFEEEA;
+      border: 1px solid var(--line-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 600; color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .status-dot { width: 5px; height: 5px; border-radius: 50%; background: #B8BAB5; }
+    .status-dot.live { background: #5C8A72; }
+    .status-dot.review { background: #C4A86A; }
+    .num { font-variant-numeric: tabular-nums; color: var(--ink-muted); }
+
+    /* Right panel */
+    .dash-right {
+      border-left: 1px solid var(--line);
+      padding: var(--space-5);
+      background: #FBFAF8;
+    }
+    .panel-label {
+      font-size: 11px;
+      color: var(--ink-faint);
+      margin: 0 0 var(--space-4);
+      font-weight: 500;
+    }
+    .preview-card {
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--white);
+      padding: var(--space-4);
+      margin-bottom: var(--space-5);
+    }
+    .preview-tag {
+      font-size: 10px;
+      color: var(--ink-faint);
+      margin: 0 0 var(--space-3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .preview-ad {
+      display: flex;
+      gap: var(--space-3);
+      align-items: flex-start;
+    }
+    .preview-ad-img {
+      width: 56px; height: 56px;
+      background: #ECEAE6;
+      border-radius: 2px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: #A8AAA5;
+      font-size: 10px;
+    }
+    .preview-ad h4 { font-size: 12px; font-weight: 500; margin: 0 0 3px; line-height: 1.4; }
+    .preview-ad p { font-size: 11px; color: var(--ink-muted); margin: 0 0 6px; line-height: 1.5; }
+    .preview-ad .sponsor { font-size: 10px; color: var(--ink-faint); }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line-light);
+      font-size: 12px;
+    }
+    .detail-row .k { color: var(--ink-muted); }
+    .detail-row .v { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .panel-actions { display: flex; gap: var(--space-2); margin-top: var(--space-5); }
+    /* Register table */
+    .register-frame { padding: 0; }
+    .register-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4) var(--space-5);
+      border-bottom: 1px solid var(--line);
+      background: #FBFAF8;
+    }
+    .register-toolbar-left { display: flex; align-items: center; gap: var(--space-4); }
+    .filter-group { display: flex; gap: var(--space-2); }
+    .filter {
+      font-size: 12px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      color: var(--ink-muted);
+      background: var(--white);
+    }
+    .filter.active { color: var(--ink); border-color: #BFC0BC; }
+    .search-box {
+      font-size: 12px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      color: var(--ink-muted);
+      background: var(--white);
+      width: 220px;
+    }
+    .register-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .register-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-faint);
+      padding: 10px var(--space-5);
+      border-bottom: 1px solid var(--line);
+      background: #FBFAF8;
+    }
+    .register-table td {
+      padding: 14px var(--space-5);
+      border-bottom: 1px solid var(--line-light);
+      vertical-align: middle;
+      color: var(--ink-muted);
+    }
+    .register-table tr:hover td { background: #FAFAF8; }
+    .pub-name { color: var(--ink); font-weight: 500; }
+    .pub-desc { display: block; font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+    .formats { display: flex; gap: 6px; flex-wrap: wrap; }
+    .format {
+      font-size: 10px;
+      padding: 3px 6px;
+      background: #F2F1EE;
+      border-radius: 2px;
+      color: var(--ink-muted);
+    }
+
+    /* Build scope */
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border: 1px solid var(--line);
+      background: var(--line);
+      gap: 1px;
+    }
+    .scope-item {
+      background: var(--paper);
+      padding: var(--space-5);
+      min-height: 160px;
+    }
+    .scope-type {
+      font-size: 10px;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 var(--space-4);
+      display: block;
+    }
+    .scope-item h3 {
+      font-size: 14px;
+      font-weight: 500;
+      margin: 0 0 var(--space-2);
+    }
+    .scope-item p {
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .scope-status {
+      margin-top: var(--space-4);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+    .scope-status span { color: var(--moss); }
+
+    /* CTA */
+    .cta {
+      padding: var(--space-9) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cta-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-8);
+      align-items: end;
+    }
+    .cta h2 { margin-bottom: var(--space-4); }
+    .cta p {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 440px;
+    }
+    .cta-actions { display: flex; gap: var(--space-3); justify-content: flex-start; }
+
+    /* Footer */
+    .site-footer {
+      padding: var(--space-6) 0;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-6);
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: flex;
+      gap: var(--space-5);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: var(--ink); }
+    .footer-note { font-size: 13px; color: var(--ink-faint); margin: 0; }
+
+    /* Before / After */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+    .ba-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: var(--space-3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ba-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .ba-dot.bad { background: #C4B8B2; }
+    .ba-dot.good { background: var(--moss); }
+    .ba-frame {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--white);
+      padding: var(--space-5);
+      min-height: 360px;
+    }
+    .bad-frame { background: #FAF9F7; }
+    .good-frame { background: #FDFCFA; }
+    .ba-sitebar {
+      display: flex; justify-content: space-between; gap: var(--space-4);
+      padding-bottom: var(--space-4); margin-bottom: var(--space-4);
+      border-bottom: 1px solid var(--line-light);
+      font-size: 12px;
+    }
+    .ba-site-name { font-weight: 600; color: var(--ink); }
+    .ba-site-nav { color: var(--ink-faint); }
+    .ba-kicker { font-size: 11px; color: var(--ink-faint); margin: 0 0 8px; }
+    .ba-title { font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 10px; font-weight: 500; }
+    .ba-body { font-size: 13px; line-height: 1.75; color: var(--ink-muted); margin: 0; max-width: 420px; }
+    .ba-article { margin-bottom: var(--space-4); }
+    .ba-article.dim { opacity: 0.55; }
+    .ad-bad {
+      border: 1px solid #E0D6CE;
+      background: #FBF6F2;
+      padding: var(--space-4);
+      margin: var(--space-4) 0;
+      border-radius: 2px;
+    }
+    .ad-bad.small { padding: var(--space-3); }
+    .ad-bad-top { display: flex; justify-content: space-between; font-size: 10px; color: #A89A90; margin-bottom: 8px; }
+    .ad-x { font-size: 12px; line-height: 1; }
+    .ad-bad-head { font-size: 16px; font-weight: 700; color: #B24A2F; margin: 0 0 6px; line-height: 1.2; }
+    .ad-bad-body { font-size: 12px; color: #7A6A60; margin: 0 0 10px; line-height: 1.5; }
+    .ad-bad-btn { display: inline-block; background: #E86A3A; color: white; font-size: 11px; font-weight: 700; padding: 7px 12px; border-radius: 2px; }
+    .ad-good {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: var(--space-4);
+      margin: var(--space-4) 0;
+      border-radius: 3px;
+      display: flex;
+      gap: var(--space-4);
+      align-items: flex-start;
+    }
+    .ad-good.small-good { display: block; padding: var(--space-3) var(--space-4); }
+    .ad-good-media {
+      width: 72px; height: 72px; background: #EAEAE6; border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; color: #A8AAA5; flex-shrink: 0;
+    }
+    .ad-good-name { font-size: 14px; font-weight: 500; margin: 0 0 4px; color: var(--ink); line-height: 1.35; }
+    .ad-good-desc { font-size: 12px; color: var(--ink-muted); margin: 0 0 8px; line-height: 1.6; }
+    .ad-good-meta { font-size: 10px; color: var(--ink-faint); margin: 0; }
+    .ba-notes { list-style: none; margin: var(--space-4) 0 0; padding: 0; }
+    .ba-notes li { display: flex; gap: 10px; padding: 8px 0; font-size: 12px; color: var(--ink-muted); border-bottom: 1px solid var(--line-light); }
+    .ba-notes li:last-child { border-bottom: 0; }
+    .note-mark { width: 14px; flex-shrink: 0; font-size: 12px; }
+    .note-mark.bad { color: #B08A80; }
+    .note-mark.good { color: var(--moss); }
+
+    /* Placements */
+    .placement-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+    .placement-preview {
+      border: 1px solid var(--line);
+      background: #FBFAF8;
+      border-radius: 4px;
+      padding: var(--space-5);
+      min-height: 260px;
+      margin-bottom: var(--space-4);
+      display: flex;
+      align-items: flex-start;
+    }
+    .place-mock { width: 100%; }
+    .place-line { height: 8px; background: #ECEBE7; border-radius: 2px; margin-bottom: 10px; }
+    .place-line.long { width: 100%; }
+    .place-line.mid { width: 72%; }
+    .place-line.short { width: 42%; }
+    .place-ad.native {
+      display: flex; gap: var(--space-3); padding: var(--space-3);
+      border: 1px solid var(--line); background: var(--white); border-radius: 3px;
+      margin: var(--space-4) 0;
+    }
+    .place-ad-img { width: 52px; height: 52px; background: #EAEAE6; border-radius: 2px; flex-shrink: 0; }
+    .place-ad-title { font-size: 12px; font-weight: 500; margin-bottom: 3px; color: var(--ink); }
+    .place-ad-sub { font-size: 11px; color: var(--ink-muted); margin-bottom: 4px; }
+    .place-ad-sponsor { font-size: 10px; color: var(--ink-faint); }
+    .place-nl-head { font-size: 13px; font-weight: 600; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line-light); }
+    .place-ad.newsletter-ad { padding: var(--space-4); border: 1px solid var(--line); background: var(--white); border-radius: 3px; margin: var(--space-4) 0; }
+    .place-ad-label { font-size: 10px; color: var(--ink-faint); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .place-app-bar { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line-light); }
+    .place-app-dots { color: var(--ink-faint); }
+    .place-app-body { min-height: 90px; }
+    .place-ad.app-ad { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: 10px 12px; border: 1px solid var(--line); background: var(--white); border-radius: 3px; margin-top: var(--space-4); }
+    .place-ad-cta { font-size: 11px; color: var(--moss); font-weight: 500; }
+    .placement-name { font-size: 14px; font-weight: 500; margin: 0 0 4px; }
+    .placement-desc { font-size: 13px; line-height: 1.7; color: var(--ink-muted); margin: 0; max-width: 300px; }
+
+    /* In the wild */
+    .wild-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-5); }
+    .wild-label { font-size: 11px; color: var(--ink-faint); margin-bottom: var(--space-3); text-transform: uppercase; letter-spacing: 0.04em; }
+    .wild-frame { border: 1px solid var(--line); border-radius: 4px; background: var(--white); overflow: hidden; min-height: 320px; }
+    .wf-bar { display:flex; align-items:center; gap:10px; padding:8px 12px; border-bottom:1px solid var(--line-light); background:#FBFAF8; font-size:10px; color:var(--ink-faint); }
+    .wf-dots { display:flex; gap:4px; } .wf-dots i { width:5px; height:5px; border-radius:50%; background:#D4D5D1; display:block; }
+    .wf-body { padding:20px; }
+    .wf-kicker { font-size:9px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px; }
+    .wf-head { font-size:18px; line-height:1.2; letter-spacing:-0.02em; font-weight:500; margin-bottom:14px; max-width:200px; }
+    .wf-line { height:6px; background:#ECEBE7; border-radius:2px; margin-bottom:8px; width:100%; }
+    .wf-ad { display:flex; gap:10px; padding:12px; border:1px solid var(--line); background:var(--paper); border-radius:3px; margin:14px 0; align-items:flex-start; }
+    .wf-ad-img { width:44px; height:44px; background:#E6E7E3; border-radius:2px; flex-shrink:0; }
+    .wf-ad-title { font-size:11px; font-weight:500; color:var(--ink); margin-bottom:2px; line-height:1.4; }
+    .wf-ad-sub { font-size:10px; color:var(--ink-muted); margin-bottom:4px; }
+    .wf-ad-meta { font-size:9px; color:var(--ink-faint); }
+    .tool-top { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-bottom:1px solid var(--line-light); background:#FBFAF8; font-size:11px; }
+    .tool-name { font-weight:500; font-family: ui-monospace, 'SF Mono', monospace; font-size:10px; }
+    .tool-pill { font-size:9px; padding:2px 6px; background:var(--moss-soft); color:var(--moss); border-radius:2px; }
+    .tool-body { padding:14px; font-family: ui-monospace, 'SF Mono', monospace; font-size:10px; }
+    .tool-row { display:flex; gap:10px; padding:5px 0; color:var(--ink-muted); }
+    .tool-row.dim { opacity:0.5; }
+    .t-time { color:var(--ink-faint); width:32px; flex-shrink:0; }
+    .t-ok { color:#7A9A82; width:12px; flex-shrink:0; }
+    .tool-ad { margin:12px 0; padding:10px 12px; border:1px solid var(--line); background:var(--paper); border-radius:3px; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; font-family:'Schibsted Grotesk', sans-serif; }
+    .tool-ad-name { display:block; font-size:11px; font-weight:500; color:var(--ink); margin-bottom:2px; }
+    .tool-ad-desc { font-size:10px; color:var(--ink-muted); }
+    .tool-ad-tag { font-size:9px; color:var(--ink-faint); white-space:nowrap; }
+    .mail-top { padding:20px; border-bottom:1px solid var(--line-light); background:#FBFAF8; }
+    .mail-name { font-size:15px; font-weight:500; margin-bottom:3px; }
+    .mail-sub { font-size:11px; color:var(--ink-muted); }
+    .mail-body { padding:20px; }
+    .mail-ad { margin:14px 0; padding:16px; border:1px solid var(--line); background:var(--paper); border-radius:3px; }
+    .mail-ad-label { font-size:9px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px; }
+    .mail-ad-title { font-size:14px; font-weight:500; margin-bottom:4px; }
+    .mail-ad-desc { font-size:11px; color:var(--ink-muted); margin-bottom:8px; line-height:1.6; }
+    .mail-ad-link { font-size:11px; color:var(--moss); font-weight:500; }
+    .phone-frame { background:#FBFAF8; padding:12px; display:flex; flex-direction:column; align-items:center; }
+    .phone-notch { width:64px; height:5px; background:#DCDDD9; border-radius:3px; margin:4px auto 14px; }
+    .phone-app { width:100%; max-width:220px; border:1px solid var(--line); border-radius:16px; background:var(--white); padding:18px 14px; min-height:270px; }
+    .phone-bar { display:flex; justify-content:space-between; font-size:13px; font-weight:600; margin-bottom:18px; }
+    .phone-icon { color:var(--ink-faint); }
+    .phone-card-title { font-size:10px; color:var(--ink-faint); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.04em; }
+    .phone-item { display:flex; gap:8px; align-items:center; font-size:11px; color:var(--ink-muted); padding:8px 0; border-bottom:1px solid var(--line-light); }
+    .phone-dot { width:4px; height:4px; background:#C8CAC5; border-radius:50%; flex-shrink:0; }
+    .phone-ad { margin-top:18px; padding:12px; border:1px solid var(--line); background:var(--paper); border-radius:6px; }
+    .phone-ad-top { display:flex; justify-content:space-between; gap:8px; margin-bottom:4px; }
+    .phone-ad-name { font-size:11px; font-weight:500; color:var(--ink); }
+    .phone-ad-sponsor { font-size:9px; color:var(--ink-faint); }
+    .phone-ad-desc { font-size:10px; color:var(--ink-muted); line-height:1.5; }
+
+    /* Integrations */
+    .int-grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-5); margin-bottom: var(--space-7); }
+    .int-card { padding-top: var(--space-4); border-top: 1px solid var(--line); }
+    .int-type { font-size:10px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.05em; margin:0 0 8px; }
+    .int-name { font-size:15px; font-weight:500; margin:0 0 8px; }
+    .int-desc { font-size:13px; line-height:1.7; color:var(--ink-muted); margin:0 0 14px; max-width:300px; }
+    .int-code { font-family: ui-monospace, 'SF Mono', monospace; font-size:10px; line-height:1.7; color:#4E5A52; background:#F0F2EE; border:1px solid var(--line-light); padding:10px 12px; border-radius:3px; word-break:break-word; }
+    .int-logos { display:flex; flex-wrap:wrap; gap:6px; }
+    .int-logo { font-size:10px; padding:5px 8px; background:#F0F1EE; border:1px solid var(--line-light); border-radius:2px; color:var(--ink-muted); }
+    .moat-note { border-top:1px solid var(--line); padding-top: var(--space-5); display:grid; grid-template-columns: minmax(0,280px) minmax(0,1fr); gap: var(--space-6); }
+    .moat-title { font-size:14px; font-weight:500; margin:0; }
+    .moat-desc { font-size:14px; line-height:1.75; color:var(--ink-muted); margin:0; max-width:640px; }
+
+    /* Entry steps */
+    .entry-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      background: #FBFAF8;
+    }
+    .entry-step {
+      padding: var(--space-4) var(--space-5);
+      display: flex;
+      gap: var(--space-3);
+      align-items: flex-start;
+      border-right: 1px solid var(--line-light);
+    }
+    .entry-step:last-child { border-right: 0; }
+    .entry-n { font-size: 12px; color: var(--moss); font-variant-numeric: tabular-nums; padding-top: 2px; }
+    .entry-title { font-size: 13px; font-weight: 500; margin: 0 0 2px; color: var(--ink); }
+    .entry-desc { font-size: 12px; color: var(--ink-muted); margin: 0; line-height: 1.6; }
+
+    /* Business model */
+    .money-flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
+      gap: 0;
+      align-items: stretch;
+      margin-bottom: var(--space-7);
+      border: 1px solid var(--line);
+    }
+    .money-node { padding: var(--space-5); background: var(--paper); }
+    .money-node.highlight { background: var(--moss-pale); }
+    .money-label { font-size: 12px; color: var(--ink-muted); margin: 0 0 var(--space-3); }
+    .money-value { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; margin: 0 0 var(--space-2); color: var(--ink); }
+    .money-note { font-size: 12px; line-height: 1.65; color: var(--ink-muted); margin: 0; max-width: 180px; }
+    .money-arrow {
+      padding: var(--space-5) var(--space-3);
+      background: #FBFAF8;
+      border-left: 1px solid var(--line-light);
+      border-right: 1px solid var(--line-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .money-arrow-line { height: 1px; background: #C8CAC5; width: 100%; position: relative; }
+    .money-arrow-text { font-size: 11px; line-height: 1.6; color: var(--ink-faint); }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+    .pricing-card {
+      padding: var(--space-6) var(--space-6) 0 0;
+      margin-right: var(--space-6);
+      border-right: 1px solid var(--line-light);
+    }
+    .pricing-card:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+    .pricing-card:not(:first-child) { padding-left: var(--space-6); }
+    .pricing-for { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 var(--space-3); }
+    .pricing-name { font-size: 20px; font-weight: 500; margin: 0 0 var(--space-3); letter-spacing: -0.01em; }
+    .pricing-desc { font-size: 13px; line-height: 1.75; color: var(--ink-muted); margin: 0 0 var(--space-4); max-width: 300px; }
+    .pricing-list { list-style: none; margin: 0; padding: 0; }
+    .pricing-list li { display: flex; gap: 10px; padding: 8px 0; font-size: 13px; color: var(--ink-muted); }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid, .section-header, .standard-grid, .cta-grid { grid-template-columns: 1fr; gap: var(--space-6); }
+      .dash { grid-template-columns: 1fr; }
+      .dash-side { border-right: 0; border-bottom: 1px solid var(--line); }
+      .dash-right { border-left: 0; border-top: 1px solid var(--line); }
+      .scope-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .campaign-row { grid-template-columns: minmax(0, 1fr) 90px 80px; }
+      .campaign-row > :last-child { display: none; }
+      .ba-grid, .placement-grid, .pricing-grid, .wild-grid, .int-grid { grid-template-columns: 1fr; }
+      .moat-note { grid-template-columns: 1fr; gap: var(--space-3); }
+      .pricing-card { border-right: 0; border-bottom: 1px solid var(--line-light); padding: var(--space-5) 0; margin: 0; }
+      .pricing-card:last-child { border-bottom: 0; }
+      .pricing-card:not(:first-child) { padding-left: 0; }
+      .money-flow { grid-template-columns: 1fr; }
+      .money-arrow { border-left: 0; border-right: 0; border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); padding: var(--space-3) var(--space-5); }
+      .entry-steps { grid-template-columns: 1fr; }
+      .entry-step { border-right: 0; border-bottom: 1px solid var(--line-light); }
+      .entry-step:last-child { border-bottom: 0; }
+    }
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .three-col, .feature-list, .steps { grid-template-columns: 1fr; }
+      .three-col .col { border-right: 0; border-bottom: 1px solid var(--line-light); padding: var(--space-5) 0; margin: 0; }
+      .three-col .col:last-child { border-bottom: 0; }
+      .three-col .col:not(:first-child) { padding-left: 0; }
+      .scope-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: var(--space-7); }
+      .register-toolbar { flex-direction: column; align-items: flex-start; }
+      .campaign-row { grid-template-columns: 1fr 80px; }
+      .campaign-row > :nth-child(3), .campaign-row > :nth-child(4) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="wrap">
+      <a class="wordmark" href="#top" data-view-link="home">
+        <span class="wordmark-dot"></span>
+        Vitrine
+      </a>
+      <ul class="nav-links">
+        <li><a href="#before-after">Before/After</a></li>
+        <li><a href="#in-the-wild">In the wild</a></li>
+        <li><a href="#integrations">Integrations</a></li>
+        <li><a href="#business">Model</a></li>
+        <li><button data-view="dashboard" class="nav-view-btn">Dashboard</button></li>
+      </ul>
+      <div class="nav-right">
+        <a class="btn btn-ghost btn-small" href="#apply">Sign in</a>
+        <a class="btn btn-primary btn-small" href="#apply">Apply</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- HOME VIEW -->
+    <div id="view-home" class="view-panel active">
+
+      <section class="hero">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div>
+              <p class="eyebrow">A curated ad network for digital products</p>
+              <h1>Ads that belong.</h1>
+              <p class="hero-lead">Publishers approve every advertiser. Ads match context, not identity. A network built on quality, not volume.</p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#apply">Apply as a publisher</a>
+                <a class="btn btn-ghost" href="#advertisers">Request advertiser access</a>
+              </div>
+            </div>
+            <div class="hero-aside">
+              <ul class="stat-list">
+                <li><span class="label">Model</span><span class="value">Curated supply network</span></li>
+                <li><span class="label">Targeting</span><span class="value">Context, not identity</span></li>
+                <li><span class="label">Publisher control</span><span class="value">Approve every campaign</span></li>
+                <li><span class="label">Revenue share</span><span class="value">70–85% to publisher</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="problem">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="section-index">01 / The problem</p>
+              <h2>The open ad exchange<br>rewards the wrong things.</h2>
+            </div>
+            <p class="section-desc">Digital products face a false choice: run low-quality, privacy-invasive ads that erode trust, or leave revenue on the table. Advertisers face the mirror image — no clean way to reach considered audiences at scale.</p>
+          </div>
+          <div class="three-col">
+            <div class="col">
+              <span class="col-num">01</span>
+              <p class="col-label">Creepy</p>
+              <p>Tracking users across the web, building profiles, and trading attention without real consent.</p>
+            </div>
+            <div class="col">
+              <span class="col-num">02</span>
+              <p class="col-label">Cheap</p>
+              <p>Clickbait, deceptive placements, and a race to the bottom that punishes quality publishers.</p>
+            </div>
+            <div class="col">
+              <span class="col-num">03</span>
+              <p class="col-label">Corrosive</p>
+              <p>Publishers forced to choose between user experience and revenue. Most pick survival.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="solution">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="section-index">02 / The system</p>
+              <h2>Three layers.<br>One standard.</h2>
+            </div>
+            <p class="section-desc">Vitrine is not another ad network bolted onto the open exchange. It is a curated supply system — a register, a curation layer, and delivery infrastructure that respects the product it lives in.</p>
+          </div>
+          <div class="feature-list">
+            <div class="feature">
+              <span class="feature-tag">Data layer</span>
+              <p class="feature-name">The Register</p>
+              <p>A structured index of publishers, contexts, formats, and consented audience signals. The supply, made legible.</p>
+            </div>
+            <div class="feature">
+              <span class="feature-tag">Product layer</span>
+              <p class="feature-name">The Channels</p>
+              <p>An Are.na-like dashboard where publishers build playlists of approved advertisers. You decide what appears. Always.</p>
+            </div>
+            <div class="feature">
+              <span class="feature-tag">Matching layer</span>
+              <p class="feature-name">The Engine</p>
+              <p>Contextual matching that reads the page, not the person. No cookies, no profiles, no cross-site tracking.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="publishers">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="section-index">03 / How it works</p>
+              <h2>Two sides.<br>One shared standard.</h2>
+            </div>
+            <p class="section-desc">Publishers keep control. Advertisers get access to inventory they cannot buy on the open exchange. The standard holds both sides to the same bar.</p>
+          </div>
+          <div class="steps" id="advertisers">
+            <div class="steps-col">
+              <h3>For publishers <span>Supply</span></h3>
+              <div class="step">
+                <span class="step-n">1</span>
+                <div>
+                  <p class="step-title">Join the register</p>
+                  <p>Describe your product, audience, formats, and the categories you will accept.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-n">2</span>
+                <div>
+                  <p class="step-title">Build your channels</p>
+                  <p>Approve advertisers and campaigns before they go live. Nothing runs without your yes.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-n">3</span>
+                <div>
+                  <p class="step-title">Earn on your terms</p>
+                  <p>We handle delivery, reporting, and billing. You keep 70–85% of ad spend.</p>
+                </div>
+              </div>
+            </div>
+            <div class="steps-col">
+              <h3>For advertisers <span>Demand</span></h3>
+              <div class="step">
+                <span class="step-n">1</span>
+                <div>
+                  <p class="step-title">Browse the register</p>
+                  <p>Find curated publishers by vertical, context, and format. See the real inventory.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-n">2</span>
+                <div>
+                  <p class="step-title">Request placement</p>
+                  <p>Submit campaigns that meet the standard. Publishers review and approve.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-n">3</span>
+                <div>
+                  <p class="step-title">Reach the considered web</p>
+                  <p>Brand-safe, contextually matched placements in products people actually trust.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="before-after">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="section-index">04 / Before and after</p>
+              <h2>The same page.<br>A different standard.</h2>
+            </div>
+            <p class="section-desc">The point is not fewer ads. The point is ads that fit the product, earn trust, and pay the people who made the audience.</p>
+          </div>
+          <div class="ba-grid">
+            <div class="ba-col">
+              <div class="ba-label"><span class="ba-dot bad"></span>Before / open exchange</div>
+              <div class="ba-frame bad-frame">
+                <div class="ba-sitebar"><span class="ba-site-name">North &amp; Co. Journal</span><span class="ba-site-nav">Archive  About</span></div>
+                <div class="ba-article">
+                  <p class="ba-kicker">Design</p>
+                  <p class="ba-title">On keeping a desk that works</p>
+                  <p class="ba-body">A good desk is not a display. It is a surface for decisions, small tools, and the work in front of you.</p>
+                </div>
+                <div class="ad-bad">
+                  <div class="ad-bad-top"><span>Ad</span><span class="ad-x">×</span></div>
+                  <p class="ad-bad-head">YOU WON'T BELIEVE THIS DEAL!!!</p>
+                  <p class="ad-bad-body">Doctors hate this one trick. Click now before midnight.</p>
+                  <div class="ad-bad-btn">Shop now</div>
+                </div>
+                <div class="ba-article dim">
+                  <p class="ba-body">The object you reach for every morning should feel inevitable...</p>
+                </div>
+                <div class="ad-bad small">
+                  <div class="ad-bad-top"><span>Sponsored</span><span class="ad-x">×</span></div>
+                  <p class="ad-bad-body">17 widgets near you. Tracking enabled.</p>
+                </div>
+              </div>
+              <ul class="ba-notes">
+                <li><span class="note-mark bad">×</span><span>Irrelevant, loud, off-brand</span></li>
+                <li><span class="note-mark bad">×</span><span>User tracked across sites</span></li>
+                <li><span class="note-mark bad">×</span><span>Publisher has no real control</span></li>
+              </ul>
+            </div>
+            <div class="ba-col">
+              <div class="ba-label"><span class="ba-dot good"></span>After / Vitrine</div>
+              <div class="ba-frame good-frame">
+                <div class="ba-sitebar"><span class="ba-site-name">North &amp; Co. Journal</span><span class="ba-site-nav">Archive  About</span></div>
+                <div class="ba-article">
+                  <p class="ba-kicker">Design</p>
+                  <p class="ba-title">On keeping a desk that works</p>
+                  <p class="ba-body">A good desk is not a display. It is a surface for decisions, small tools, and the work in front of you.</p>
+                </div>
+                <div class="ad-good">
+                  <div class="ad-good-media">Image</div>
+                  <div class="ad-good-copy">
+                    <p class="ad-good-name">Tools for thinking, made to last.</p>
+                    <p class="ad-good-desc">Notebooks and paper goods for careful work.</p>
+                    <p class="ad-good-meta">Kinfield Paper · Sponsored · design tools channel</p>
+                  </div>
+                </div>
+                <div class="ba-article dim">
+                  <p class="ba-body">The object you reach for every morning should feel inevitable...</p>
+                </div>
+                <div class="ad-good small-good">
+                  <div class="ad-good-copy">
+                    <p class="ad-good-name">A quiet calendar for focused teams.</p>
+                    <p class="ad-good-meta">Svala Workspace · Sponsored</p>
+                  </div>
+                </div>
+              </div>
+              <ul class="ba-notes">
+                <li><span class="note-mark good">—</span><span>Context-matched to the article</span></li>
+                <li><span class="note-mark good">—</span><span>No personal tracking, no cookies</span></li>
+                <li><span class="note-mark good">—</span><span>Approved by the publisher in advance</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="placements">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="section-index">05 / Placements</p>
+              <h2>One format per context.<br>No clutter.</h2>
+            </div>
+            <p class="section-desc">Placements are chosen by the publisher, matched by context, and styled to belong to the product. Three formats cover most digital products.</p>
+          </div>
+          <div class="placement-grid">
+            <div class="placement">
+              <div class="placement-preview">
+                <div class="place-mock">
+                  <div class="place-line long"></div>
+                  <div class="place-line mid"></div>
+                  <div class="place-line long"></div>
+                  <div class="place-ad native">
+                    <div class="place-ad-img"></div>
+                    <div>
+                      <div class="place-ad-title">Origo Type, Issue No. 4</div>
+                      <div class="place-ad-sub">A new grotesk for editorial use.</div>
+                      <div class="place-ad-sponsor">Sponsored</div>
+                    </div>
+                  </div>
+                  <div class="place-line long"></div>
+                  <div class="place-line short"></div>
+                </div>
+              </div>
+              <p class="placement-name">Native in-content</p>
+              <p class="placement-desc">For articles, feeds, and reading surfaces. Reads like content, marked as sponsored.</p>
+            </div>
+            <div class="placement">
+              <div class="placement-preview">
+                <div class="place-mock newsletter">
+                  <div class="place-nl-head">Field Notes Weekly</div>
+                  <div class="place-line long"></div>
+                  <div class="place-line mid"></div>
+                  <div class="place-ad newsletter-ad">
+                    <div class="place-ad-label">From a curated partner</div>
+                    <div class="place-ad-title">Arbor Objects desk set</div>
+                    <div class="place-ad-sub">Functional objects for the desk.</div>
+                  </div>
+                  <div class="place-line short"></div>
+                </div>
+              </div>
+              <p class="placement-name">Newsletter slot</p>
+              <p class="placement-desc">One sponsor block per issue. High trust, high attention, clear label.</p>
+            </div>
+            <div class="placement">
+              <div class="placement-preview">
+                <div class="place-mock app-mock">
+                  <div class="place-app-bar"><span>Kern</span><span class="place-app-dots">···</span></div>
+                  <div class="place-app-body">
+                    <div class="place-line long"></div>
+                    <div class="place-line mid"></div>
+                    <div class="place-line long"></div>
+                  </div>
+                  <div class="place-ad app-ad">
+                    <div>
+                      <div class="place-ad-title">Luma Notes</div>
+                      <div class="place-ad-sub">A quiet note-taking app.</div>
+                    </div>
+                    <div class="place-ad-cta">View</div>
+                  </div>
+                </div>
+              </div>
+              <p class="placement-name">In-app card</p>
+              <p class="placement-desc">For tools and apps. Small, dismissible, context-matched to the screen.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="in-the-wild">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="section-index">06 / In the wild</p>
+              <h2>The same ad system.<br>Native to every product.</h2>
+            </div>
+            <p class="section-desc">One campaign, matched by context, rendered in the product's own voice. The placement looks like it belongs because the publisher controls it.</p>
+          </div>
+          <div class="wild-grid">
+            <div class="wild-card">
+              <div class="wild-label">Design journal / web</div>
+              <div class="wild-frame web-frame">
+                <div class="wf-bar"><span class="wf-dots"><i></i><i></i><i></i></span><span class="wf-url">northandco journal.com/desk</span></div>
+                <div class="wf-body">
+                  <div class="wf-kicker">Objects</div>
+                  <div class="wf-head">The desk that stays clear</div>
+                  <div class="wf-line"></div><div class="wf-line" style="width:88%"></div><div class="wf-line" style="width:76%"></div>
+                  <div class="wf-ad">
+                    <div class="wf-ad-img"></div>
+                    <div>
+                      <div class="wf-ad-title">Kinfield Paper — tools for thinking.</div>
+                      <div class="wf-ad-sub">Notebooks made to last.</div>
+                      <div class="wf-ad-meta">Sponsored · Design tools</div>
+                    </div>
+                  </div>
+                  <div class="wf-line"></div><div class="wf-line" style="width:60%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="wild-card">
+              <div class="wild-label">Developer tool / app</div>
+              <div class="wild-frame tool-frame">
+                <div class="tool-top"><span class="tool-name">deploy/logs</span><span class="tool-pill">main</span></div>
+                <div class="tool-body">
+                  <div class="tool-row"><span class="t-time">14:02</span><span class="t-ok">✓</span><span>Build complete  12.4s</span></div>
+                  <div class="tool-row"><span class="t-time">14:02</span><span class="t-ok">✓</span><span>Tests passed  48/48</span></div>
+                  <div class="tool-row"><span class="t-time">14:03</span><span class="t-ok">✓</span><span>Deployed to production</span></div>
+                  <div class="tool-ad">
+                    <div class="tool-ad-left">
+                      <span class="tool-ad-name">Svala Workspace</span>
+                      <span class="tool-ad-desc">Calm project docs for small teams.</span>
+                    </div>
+                    <span class="tool-ad-tag">Sponsored</span>
+                  </div>
+                  <div class="tool-row dim"><span class="t-time">14:03</span><span class="t-ok">→</span><span>Health check ok</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="wild-card">
+              <div class="wild-label">Newsletter / email</div>
+              <div class="wild-frame mail-frame">
+                <div class="mail-top">
+                  <div class="mail-name">Field Notes Weekly</div>
+                  <div class="mail-sub">Issue 84 — On attention</div>
+                </div>
+                <div class="mail-body">
+                  <div class="wf-line"></div><div class="wf-line" style="width:90%"></div><div class="wf-line" style="width:70%"></div>
+                  <div class="mail-ad">
+                    <div class="mail-ad-label">A note from a curated partner</div>
+                    <div class="mail-ad-title">Arbor Objects</div>
+                    <div class="mail-ad-desc">Functional objects for the desk. Made in small runs.</div>
+                    <div class="mail-ad-link">See the collection</div>
+                  </div>
+                  <div class="wf-line"></div><div class="wf-line" style="width:55%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="wild-card">
+              <div class="wild-label">Mobile app / iOS</div>
+              <div class="wild-frame phone-frame">
+                <div class="phone-notch"></div>
+                <div class="phone-app">
+                  <div class="phone-bar"><span class="phone-appname">Kern</span><span class="phone-icon">◎</span></div>
+                  <div class="phone-card">
+                    <div class="phone-card-title">Reading list</div>
+                    <div class="phone-item"><span class="phone-dot"></span><span>The Shape of Tools</span></div>
+                    <div class="phone-item"><span class="phone-dot"></span><span>Notes on Craft</span></div>
+                    <div class="phone-item"><span class="phone-dot"></span><span>Slow Software</span></div>
+                  </div>
+                  <div class="phone-ad">
+                    <div class="phone-ad-top"><span class="phone-ad-name">Luma Notes</span><span class="phone-ad-sponsor">Sponsored</span></div>
+                    <div class="phone-ad-desc">A quiet note-taking app.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="integrations">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="section-index">07 / Integrations</p>
+              <h2>Plugs into the stack<br>you already run.</h2>
+            </div>
+            <p class="section-desc">One curation layer, many delivery surfaces. Publishers connect their product once; Vitrine handles matching, serving, and reporting.</p>
+          </div>
+          <div class="int-grid">
+            <div class="int-card">
+              <p class="int-type">Web</p>
+              <p class="int-name">JS snippet / tag</p>
+              <p class="int-desc">Drop-in script for sites, blogs, and web apps. One line, context read from the page.</p>
+              <div class="int-code">&lt;script src="cdn.vitrine.ads/v1.js" data-site="..."&gt;&lt;/script&gt;</div>
+            </div>
+            <div class="int-card">
+              <p class="int-type">Mobile</p>
+              <p class="int-name">iOS &amp; Android SDK</p>
+              <p class="int-desc">Native SDK for apps. Context from screen metadata, no device tracking.</p>
+              <div class="int-code">Vitrine.show(placement: "home.footer")</div>
+            </div>
+            <div class="int-card">
+              <p class="int-type">Email</p>
+              <p class="int-name">Newsletter block</p>
+              <p class="int-desc">Server-rendered slot for newsletters. Works with Beehiiv, Substack, ConvertKit, custom.</p>
+              <div class="int-code">GET /v1/slot?channel=newsletter&amp;context=design</div>
+            </div>
+            <div class="int-card">
+              <p class="int-type">Platform</p>
+              <p class="int-name">API + webhooks</p>
+              <p class="int-desc">Full API for custom products, platforms, and multi-tenant apps. You control the render.</p>
+              <div class="int-code">POST /v1/match { context, format, channel }</div>
+            </div>
+            <div class="int-card">
+              <p class="int-type">Video / audio</p>
+              <p class="int-name">VAST / SSAI ready</p>
+              <p class="int-desc">For video and podcast inventory. Curated supply fed through standard ad serving pipes.</p>
+              <div class="int-code">vast.vitrine.ads/campaign/{id}</div>
+            </div>
+            <div class="int-card">
+              <p class="int-type">Ecosystem</p>
+              <p class="int-name">Partner platforms</p>
+              <p class="int-desc">Built to sit alongside the tools publishers already use, not replace them.</p>
+              <div class="int-logos">
+                <span class="int-logo">WordPress</span>
+                <span class="int-logo">Webflow</span>
+                <span class="int-logo">Ghost</span>
+                <span class="int-logo">Beehiiv</span>
+                <span class="int-logo">React Native</span>
+                <span class="int-logo">Next.js</span>
+              </div>
+            </div>
+          </div>
+          <div class="moat-note">
+            <p class="moat-title">The moat is the standard, not the plumbing.</p>
+            <p class="moat-desc">Anyone can copy an ad SDK. What compounds is the curated register, publisher trust, approval history, and the contextual match data — a supply-side asset that gets better with every placement.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="business">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="section-index">08 / Business model</p>
+              <h2>Simple money flow.<br>Publishers keep most of it.</h2>
+            </div>
+            <p class="section-desc">Free to join on both sides. No one pays until a publisher approves a campaign and it goes live. Then the spend splits clearly: publisher keeps most, Vitrine takes a margin.</p>
+          </div>
+          <div class="entry-steps">
+            <div class="entry-step"><span class="entry-n">1</span><div><p class="entry-title">Free entry</p><p class="entry-desc">Publisher lists. Advertiser browses. No fee.</p></div></div>
+            <div class="entry-step"><span class="entry-n">2</span><div><p class="entry-title">Approval</p><p class="entry-desc">Advertiser requests. Publisher approves the campaign.</p></div></div>
+            <div class="entry-step"><span class="entry-n">3</span><div><p class="entry-title">Money flows</p><p class="entry-desc">Placement goes live. Spend splits on every run.</p></div></div>
+          </div>
+          <div class="money-flow">
+            <div class="money-node">
+              <p class="money-label">Advertiser pays</p>
+              <p class="money-value">€10.00</p>
+              <p class="money-note">CPM / campaign spend into Vitrine</p>
+            </div>
+            <div class="money-arrow">
+              <span class="money-arrow-line"></span>
+              <span class="money-arrow-text">Vitrine handles matching, delivery, reporting, billing</span>
+            </div>
+            <div class="money-node">
+              <p class="money-label">Vitrine margin</p>
+              <p class="money-value">€2.00</p>
+              <p class="money-note">20% network take rate (15–30% range)</p>
+            </div>
+            <div class="money-arrow">
+              <span class="money-arrow-line"></span>
+              <span class="money-arrow-text">Monthly payout, transparent report</span>
+            </div>
+            <div class="money-node highlight">
+              <p class="money-label">Publisher keeps</p>
+              <p class="money-value">€8.00</p>
+              <p class="money-note">70–85% rev share, paid to the publisher</p>
+            </div>
+          </div>
+          <div class="pricing-grid">
+            <div class="pricing-card">
+              <p class="pricing-for">For publishers</p>
+              <p class="pricing-name">Free to start</p>
+              <p class="pricing-desc">No setup fee, no monthly fee. List in the register, use the dashboard, approve campaigns. Vitrine earns only when a paid placement runs.</p>
+              <ul class="pricing-list">
+                <li><span class="check">—</span><span>Free register listing + dashboard</span></li>
+                <li><span class="check">—</span><span>Approve every advertiser and campaign</span></li>
+                <li><span class="check">—</span><span>70–85% rev share on every payout</span></li>
+              </ul>
+            </div>
+            <div class="pricing-card">
+              <p class="pricing-for">For advertisers</p>
+              <p class="pricing-name">Free to browse, pay to run</p>
+              <p class="pricing-desc">Browse the register and request placements for free. Pay only when a publisher approves and the campaign goes live. Start with a pilot budget.</p>
+              <ul class="pricing-list">
+                <li><span class="check">—</span><span>Free account + register access</span></li>
+                <li><span class="check">—</span><span>Pilot campaign, then scale by CPM/spend</span></li>
+                <li><span class="check">—</span><span>Pay only for approved, live placements</span></li>
+              </ul>
+            </div>
+            <div class="pricing-card">
+              <p class="pricing-for">For Vitrine</p>
+              <p class="pricing-name">Earn when value moves</p>
+              <p class="pricing-desc">Free entry on both sides lowers friction. Revenue starts when a real placement runs, then grows with SaaS and insights.</p>
+              <ul class="pricing-list">
+                <li><span class="check">—</span><span>15–30% take rate on live ad spend</span></li>
+                <li><span class="check">—</span><span>Premium dashboard SaaS (later)</span></li>
+                <li><span class="check">—</span><span>Aggregated context insights (later)</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="standard">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="section-index">09 / The standard</p>
+              <h2>A good ad earns<br>its place.</h2>
+            </div>
+            <p class="section-desc">Every campaign in the network passes a curation bar before a publisher ever sees it. The standard is the product.</p>
+          </div>
+          <div class="standard-grid">
+            <ul class="standard-list">
+              <li><span class="check">—</span><span>Respects the user's attention. No dark patterns, no fake urgency.</span></li>
+              <li><span class="check">—</span><span>Matches the context of the page. Relevance over reach.</span></li>
+              <li><span class="check">—</span><span>Meets a clear design and ethics bar. Honest, well-made, legible.</span></li>
+              <li><span class="check">—</span><span>Approved by the publisher. No campaign runs without an explicit yes.</span></li>
+              <li><span class="check">—</span><span>Measured without tracking people. Context signals, not identity profiles.</span></li>
+            </ul>
+            <div>
+              <p class="standard-note">The open exchange optimizes for volume. We optimize for fit. That means fewer ads, better placed, from brands a publisher would actually recommend.</p>
+              <p class="standard-note">The curation standard is public. It is the contract between publishers, advertisers, and readers.</p>
+              <a class="btn btn-ghost btn-small" href="#standard">Read the full standard</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="product-preview">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="section-index">10 / The product</p>
+              <h2>The register. The dashboard.<br>One working system.</h2>
+            </div>
+            <p class="section-desc">This is what we are building: a public register of curated supply, and a publisher dashboard where every placement is a conscious choice.</p>
+          </div>
+
+          <div class="view-switch" aria-label="Product views">
+            <button class="view-tab active" data-panel="panel-dashboard">Publisher dashboard</button>
+            <button class="view-tab" data-panel="panel-register">The register</button>
+          </div>
+
+          <!-- DASHBOARD PANEL -->
+          <div class="view-panel active" id="panel-dashboard">
+            <div class="app-frame">
+              <div class="app-topbar">
+                <div class="app-topbar-left">
+                  <span class="app-name"><span class="wordmark-dot"></span>Vitrine</span>
+                  <span class="app-crumb">/</span>
+                  <span class="app-crumb">North &amp; Co. Journal</span>
+                  <span class="app-crumb">/</span>
+                  <span style="color:var(--ink); font-size:12px;">Channels</span>
+                </div>
+                <div class="app-topbar-right">
+                  <span class="pill pill-green">Live</span>
+                  <span>Anna Lind</span>
+                </div>
+              </div>
+              <div class="dash">
+                <aside class="dash-side">
+                  <div class="dash-side-group">
+                    <p class="dash-side-label">Workspace</p>
+                    <div class="dash-nav-item">Overview</div>
+                    <div class="dash-nav-item active">Channels</div>
+                    <div class="dash-nav-item">Campaign requests <span class="dash-nav-count">3</span></div>
+                    <div class="dash-nav-item">Placements</div>
+                    <div class="dash-nav-item">Reports</div>
+                  </div>
+                  <div class="dash-side-group">
+                    <p class="dash-side-label">Channels</p>
+                    <div class="dash-nav-item active"><span><span class="channel-dot" style="background:#5C8A72;"></span>Design tools</span><span class="dash-nav-count">8</span></div>
+                    <div class="dash-nav-item"><span><span class="channel-dot" style="background:#8A9A7A;"></span>Slow living</span><span class="dash-nav-count">5</span></div>
+                    <div class="dash-nav-item"><span><span class="channel-dot" style="background:#A7A39A;"></span>Books &amp; print</span><span class="dash-nav-count">4</span></div>
+                    <div class="dash-nav-item" style="color:var(--ink-faint);">+ New channel</div>
+                  </div>
+                </aside>
+
+                <div class="dash-main">
+                  <div class="dash-main-header">
+                    <div>
+                      <h3 class="dash-title">Design tools</h3>
+                      <p class="dash-sub">Approved advertisers for the design &amp; craft vertical. 8 campaigns, 6 live.</p>
+                    </div>
+                    <button class="btn btn-ghost btn-small">Add advertiser</button>
+                  </div>
+
+                  <div class="campaign-row header">
+                    <span>Campaign</span>
+                    <span>Format</span>
+                    <span>CPM</span>
+                    <span>Status</span>
+                  </div>
+                  <ul class="campaign-list">
+                    <li class="campaign-row">
+                      <div class="campaign-brand">
+                        <div class="brand-mark">K</div>
+                        <div>
+                          <p class="campaign-name">Kinfield Paper</p>
+                          <p class="campaign-meta">Stationery / tools for thinking</p>
+                        </div>
+                      </div>
+                      <span class="num">Native card</span>
+                      <span class="num">€6.40</span>
+                      <span class="status"><span class="status-dot live"></span>Live</span>
+                    </li>
+                    <li class="campaign-row">
+                      <div class="campaign-brand">
+                        <div class="brand-mark">S</div>
+                        <div>
+                          <p class="campaign-name">Svala Workspace</p>
+                          <p class="campaign-meta">Calm software for teams</p>
+                        </div>
+                      </div>
+                      <span class="num">Newsletter</span>
+                      <span class="num">€9.20</span>
+                      <span class="status"><span class="status-dot live"></span>Live</span>
+                    </li>
+                    <li class="campaign-row">
+                      <div class="campaign-brand">
+                        <div class="brand-mark">O</div>
+                        <div>
+                          <p class="campaign-name">Origo Type</p>
+                          <p class="campaign-meta">Independent type foundry</p>
+                        </div>
+                      </div>
+                      <span class="num">Banner</span>
+                      <span class="num">€5.80</span>
+                      <span class="status"><span class="status-dot review"></span>Review</span>
+                    </li>
+                    <li class="campaign-row">
+                      <div class="campaign-brand">
+                        <div class="brand-mark">A</div>
+                        <div>
+                          <p class="campaign-name">Arbor Objects</p>
+                          <p class="campaign-meta">Functional objects for the desk</p>
+                        </div>
+                      </div>
+                      <span class="num">Native card</span>
+                      <span class="num">€7.10</span>
+                      <span class="status"><span class="status-dot live"></span>Live</span>
+                    </li>
+                    <li class="campaign-row">
+                      <div class="campaign-brand">
+                        <div class="brand-mark">L</div>
+                        <div>
+                          <p class="campaign-name">Luma Notes</p>
+                          <p class="campaign-meta">A quiet note-taking app</p>
+                        </div>
+                      </div>
+                      <span class="num">In-app</span>
+                      <span class="num">€8.50</span>
+                      <span class="status"><span class="status-dot"></span>Paused</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <aside class="dash-right">
+                  <p class="panel-label">Selected campaign</p>
+                  <div class="preview-card">
+                    <p class="preview-tag">Ad preview</p>
+                    <div class="preview-ad">
+                      <div class="preview-ad-img">Image</div>
+                      <div>
+                        <h4>Tools for thinking, made to last.</h4>
+                        <p>Notebooks and paper goods for careful work.</p>
+                        <span class="sponsor">Kinfield Paper · Sponsored</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="detail-row"><span class="k">Context match</span><span class="v">Design, craft</span></div>
+                  <div class="detail-row"><span class="k">Placement</span><span class="v">Article footer</span></div>
+                  <div class="detail-row"><span class="k">This month</span><span class="v">12,480 impressions</span></div>
+                  <div class="detail-row"><span class="k">Revenue</span><span class="v">€79.87</span></div>
+                  <div class="panel-actions">
+                    <button class="btn btn-moss btn-small">Approve</button>
+                    <button class="btn btn-ghost btn-small">Pause</button>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+
+          <!-- REGISTER PANEL -->
+          <div class="view-panel" id="panel-register">
+            <div class="app-frame register-frame">
+              <div class="register-toolbar">
+                <div class="register-toolbar-left">
+                  <span style="font-size:13px; font-weight:500;">Publisher register</span>
+                  <span style="font-size:12px; color:var(--ink-muted);">24 publishers</span>
+                </div>
+                <div class="filter-group">
+                  <input class="search-box" type="text" value="Search by name or context" aria-label="Search register" readonly>
+                  <span class="filter active">All verticals</span>
+                  <span class="filter">Newsletters</span>
+                  <span class="filter">Tools</span>
+                </div>
+              </div>
+              <table class="register-table">
+                <thead>
+                  <tr>
+                    <th>Publisher</th>
+                    <th>Vertical</th>
+                    <th>Formats</th>
+                    <th>Monthly reach</th>
+                    <th>Approval</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="pub-name">North &amp; Co. Journal</span><span class="pub-desc">Slow design and material culture</span></td>
+                    <td>Design</td>
+                    <td><div class="formats"><span class="format">Native</span><span class="format">Newsletter</span></div></td>
+                    <td class="num">180k</td>
+                    <td><span class="pill pill-green">Curated</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="pub-name">The Quiet Build</span><span class="pub-desc">Notes on independent software</span></td>
+                    <td>Developer tools</td>
+                    <td><div class="formats"><span class="format">Banner</span><span class="format">Native</span></div></td>
+                    <td class="num">95k</td>
+                    <td><span class="pill pill-green">Curated</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="pub-name">Field Notes Weekly</span><span class="pub-desc">A newsletter about work and attention</span></td>
+                    <td>Newsletter</td>
+                    <td><div class="formats"><span class="format">Newsletter</span></div></td>
+                    <td class="num">42k</td>
+                    <td><span class="pill pill-amber">Reviewing</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="pub-name">Kern App</span><span class="pub-desc">Reading and annotation for teams</span></td>
+                    <td>Productivity</td>
+                    <td><div class="formats"><span class="format">In-app</span><span class="format">Native</span></div></td>
+                    <td class="num">310k</td>
+                    <td><span class="pill pill-green">Curated</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="pub-name">Paper &amp; Pixel</span><span class="pub-desc">Print, type, and visual craft</span></td>
+                    <td>Creative</td>
+                    <td><div class="formats"><span class="format">Native</span></div></td>
+                    <td class="num">67k</td>
+                    <td><span class="pill pill-gray">Waitlist</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+      <section class="section" id="scope">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="section-index">11 / Build scope</p>
+              <h2>What we are building.</h2>
+            </div>
+            <p class="section-desc">The first version is small on purpose. Eight surfaces, three layers, one standard. Enough to prove the network with one niche.</p>
+          </div>
+          <div class="scope-grid">
+            <div class="scope-item">
+              <span class="scope-type">Public site</span>
+              <h3>Landing page</h3>
+              <p>The pitch, the problem, the system, and the path to apply.</p>
+              <p class="scope-status"><span>Mocked</span> · this file</p>
+            </div>
+            <div class="scope-item">
+              <span class="scope-type">Public site</span>
+              <h3>Manifesto</h3>
+              <p>The long-form argument for curated advertising.</p>
+              <p class="scope-status">Defined · copy next</p>
+            </div>
+            <div class="scope-item">
+              <span class="scope-type">Public site</span>
+              <h3>The Standard</h3>
+              <p>The public curation rules for ads, design, and ethics.</p>
+              <p class="scope-status">Defined · copy next</p>
+            </div>
+            <div class="scope-item">
+              <span class="scope-type">Public site</span>
+              <h3>Register</h3>
+              <p>Browsable index of publishers, contexts, formats, and reach.</p>
+              <p class="scope-status"><span>Mocked</span> · this file</p>
+            </div>
+            <div class="scope-item">
+              <span class="scope-type">Public site</span>
+              <h3>Publisher page</h3>
+              <p>Supply-side pitch, revenue share, and application flow.</p>
+              <p class="scope-status">Defined</p>
+            </div>
+            <div class="scope-item">
+              <span class="scope-type">Public site</span>
+              <h3>Advertiser page</h3>
+              <p>Demand-side pitch, register access, and campaign requests.</p>
+              <p class="scope-status">Defined</p>
+            </div>
+            <div class="scope-item">
+              <span class="scope-type">Product</span>
+              <h3>Publisher dashboard</h3>
+              <p>Channels, approvals, placements, reports, and billing.</p>
+              <p class="scope-status"><span>Mocked</span> · this file</p>
+            </div>
+            <div class="scope-item">
+              <span class="scope-type">Infrastructure</span>
+              <h3>Register + engine</h3>
+              <p>Publisher data model, contextual matching, and ad delivery.</p>
+              <p class="scope-status">Defined · technical plan next</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" id="apply">
+        <div class="wrap">
+          <div class="cta-grid">
+            <div>
+              <p class="section-index">12 / Apply</p>
+              <h2>Make ads belong.</h2>
+              <p>We are opening the first cohort to a small group of publishers and advertisers in one niche. Quality over volume, from day one.</p>
+            </div>
+            <div class="cta-actions">
+              <a class="btn btn-primary" href="mailto:hello@vitrine.ads">Apply as a publisher</a>
+              <a class="btn btn-ghost" href="mailto:hello@vitrine.ads">Request advertiser access</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="wrap footer-grid">
+          <p class="footer-note">Vitrine / Ads that belong.</p>
+          <ul class="footer-links">
+            <li><a href="#problem">Manifesto</a></li>
+            <li><a href="#standard">Standard</a></li>
+            <li><a href="#product-preview">Register</a></li>
+            <li><a href="#scope">Scope</a></li>
+            <li><a href="#apply">Contact</a></li>
+          </ul>
+          <p class="footer-note">© 2026 Vitrine</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- REGISTER VIEW (standalone) -->
+    <div id="view-register" class="view-panel">
+      <section class="section" style="padding-top:48px;">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="section-index">The register</p>
+              <h2>Curated supply,<br>made visible.</h2>
+            </div>
+            <p class="section-desc">Every publisher in Vitrine is reviewed against the standard. The register is the public index of where good ads can live.</p>
+          </div>
+          <div class="app-frame register-frame">
+            <div class="register-toolbar">
+              <div class="register-toolbar-left">
+                <span style="font-size:13px; font-weight:500;">Publisher register</span>
+                <span style="font-size:12px; color:var(--ink-muted);">24 publishers</span>
+              </div>
+              <div class="filter-group">
+                <input class="search-box" type="text" value="Search by name or context" aria-label="Search register" readonly>
+                <span class="filter active">All verticals</span>
+                <span class="filter">Newsletters</span>
+                <span class="filter">Tools</span>
+              </div>
+            </div>
+            <table class="register-table">
+              <thead>
+                <tr><th>Publisher</th><th>Vertical</th><th>Formats</th><th>Monthly reach</th><th>Approval</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="pub-name">North &amp; Co. Journal</span><span class="pub-desc">Slow design and material culture</span></td><td>Design</td><td><div class="formats"><span class="format">Native</span><span class="format">Newsletter</span></div></td><td class="num">180k</td><td><span class="pill pill-green">Curated</span></td></tr>
+                <tr><td><span class="pub-name">The Quiet Build</span><span class="pub-desc">Notes on independent software</span></td><td>Developer tools</td><td><div class="formats"><span class="format">Banner</span><span class="format">Native</span></div></td><td class="num">95k</td><td><span class="pill pill-green">Curated</span></td></tr>
+                <tr><td><span class="pub-name">Field Notes Weekly</span><span class="pub-desc">A newsletter about work and attention</span></td><td>Newsletter</td><td><div class="formats"><span class="format">Newsletter</span></div></td><td class="num">42k</td><td><span class="pill pill-amber">Reviewing</span></td></tr>
+                <tr><td><span class="pub-name">Kern App</span><span class="pub-desc">Reading and annotation for teams</span></td><td>Productivity</td><td><div class="formats"><span class="format">In-app</span><span class="format">Native</span></div></td><td class="num">310k</td><td><span class="pill pill-green">Curated</span></td></tr>
+                <tr><td><span class="pub-name">Paper &amp; Pixel</span><span class="pub-desc">Print, type, and visual craft</span></td><td>Creative</td><td><div class="formats"><span class="format">Native</span></div></td><td class="num">67k</td><td><span class="pill pill-gray">Waitlist</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- DASHBOARD VIEW (standalone) -->
+    <div id="view-dashboard" class="view-panel">
+      <section class="section" style="padding-top:48px;">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="section-index">The dashboard</p>
+              <h2>Approve what appears.<br>Nothing runs without you.</h2>
+            </div>
+            <p class="section-desc">Channels are playlists of approved advertisers. Review requests, set placements, and see revenue — without giving up control.</p>
+          </div>
+          <div class="app-frame">
+            <div class="app-topbar">
+              <div class="app-topbar-left">
+                <span class="app-name"><span class="wordmark-dot"></span>Vitrine</span>
+                <span class="app-crumb">/</span>
+                <span class="app-crumb">North &amp; Co. Journal</span>
+                <span class="app-crumb">/</span>
+                <span style="color:var(--ink); font-size:12px;">Channels</span>
+              </div>
+              <div class="app-topbar-right">
+                <span class="pill pill-green">Live</span>
+                <span>Anna Lind</span>
+              </div>
+            </div>
+            <div class="dash">
+              <aside class="dash-side">
+                <div class="dash-side-group">
+                  <p class="dash-side-label">Workspace</p>
+                  <div class="dash-nav-item">Overview</div>
+                  <div class="dash-nav-item active">Channels</div>
+                  <div class="dash-nav-item">Campaign requests <span class="dash-nav-count">3</span></div>
+                  <div class="dash-nav-item">Placements</div>
+                  <div class="dash-nav-item">Reports</div>
+                </div>
+                <div class="dash-side-group">
+                  <p class="dash-side-label">Channels</p>
+                  <div class="dash-nav-item active"><span><span class="channel-dot" style="background:#5C8A72;"></span>Design tools</span><span class="dash-nav-count">8</span></div>
+                  <div class="dash-nav-item"><span><span class="channel-dot" style="background:#8A9A7A;"></span>Slow living</span><span class="dash-nav-count">5</span></div>
+                  <div class="dash-nav-item"><span><span class="channel-dot" style="background:#A7A39A;"></span>Books &amp; print</span><span class="dash-nav-count">4</span></div>
+                  <div class="dash-nav-item" style="color:var(--ink-faint);">+ New channel</div>
+                </div>
+              </aside>
+              <div class="dash-main">
+                <div class="dash-main-header">
+                  <div>
+                    <h3 class="dash-title">Design tools</h3>
+                    <p class="dash-sub">Approved advertisers for the design &amp; craft vertical. 8 campaigns, 6 live.</p>
+                  </div>
+                  <button class="btn btn-ghost btn-small">Add advertiser</button>
+                </div>
+                <div class="campaign-row header"><span>Campaign</span><span>Format</span><span>CPM</span><span>Status</span></div>
+                <ul class="campaign-list">
+                  <li class="campaign-row"><div class="campaign-brand"><div class="brand-mark">K</div><div><p class="campaign-name">Kinfield Paper</p><p class="campaign-meta">Stationery / tools for thinking</p></div></div><span class="num">Native card</span><span class="num">€6.40</span><span class="status"><span class="status-dot live"></span>Live</span></li>
+                  <li class="campaign-row"><div class="campaign-brand"><div class="brand-mark">S</div><div><p class="campaign-name">Svala Workspace</p><p class="campaign-meta">Calm software for teams</p></div></div><span class="num">Newsletter</span><span class="num">€9.20</span><span class="status"><span class="status-dot live"></span>Live</span></li>
+                  <li class="campaign-row"><div class="campaign-brand"><div class="brand-mark">O</div><div><p class="campaign-name">Origo Type</p><p class="campaign-meta">Independent type foundry</p></div></div><span class="num">Banner</span><span class="num">€5.80</span><span class="status"><span class="status-dot review"></span>Review</span></li>
+                  <li class="campaign-row"><div class="campaign-brand"><div class="brand-mark">A</div><div><p class="campaign-name">Arbor Objects</p><p class="campaign-meta">Functional objects for the desk</p></div></div><span class="num">Native card</span><span class="num">€7.10</span><span class="status"><span class="status-dot live"></span>Live</span></li>
+                </ul>
+              </div>
+              <aside class="dash-right">
+                <p class="panel-label">Selected campaign</p>
+                <div class="preview-card">
+                  <p class="preview-tag">Ad preview</p>
+                  <div class="preview-ad">
+                    <div class="preview-ad-img">Image</div>
+                    <div>
+                      <h4>Tools for thinking, made to last.</h4>
+                      <p>Notebooks and paper goods for careful work.</p>
+                      <span class="sponsor">Kinfield Paper · Sponsored</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-row"><span class="k">Context match</span><span class="v">Design, craft</span></div>
+                <div class="detail-row"><span class="k">Placement</span><span class="v">Article footer</span></div>
+                <div class="detail-row"><span class="k">This month</span><span class="v">12,480 impressions</span></div>
+                <div class="detail-row"><span class="k">Revenue</span><span class="v">€79.87</span></div>
+                <div class="panel-actions">
+                  <button class="btn btn-moss btn-small">Approve</button>
+                  <button class="btn btn-ghost btn-small">Pause</button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Simple view switching for mock navigation
+    const viewBtns = document.querySelectorAll('[data-view]');
+    const panels = document.querySelectorAll('.view-panel[id^="view-"]');
+    const navBtns = document.querySelectorAll('.nav-view-btn');
+
+    function showView(name) {
+      panels.forEach(p => p.classList.toggle('active', p.id === 'view-' + name));
+      navBtns.forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    viewBtns.forEach(btn => {
+      btn.addEventListener('click', () => showView(btn.dataset.view));
+    });
+
+    document.querySelectorAll('[data-view-link="home"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        showView('home');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    });
+
+    // In-page product preview tabs
+    const tabs = document.querySelectorAll('.view-tab[data-panel]');
+    const innerPanels = document.querySelectorAll('#panel-dashboard, #panel-register');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.toggle('active', t === tab));
+        innerPanels.forEach(p => p.classList.toggle('active', p.id === tab.dataset.panel));
+      });
+    });
+  </script>
+</body>
+</html>
