@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitrine — the ad experience: Readymag in the wild</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F5F2;
+      --ink: #1C1E1B;
+      --ink-muted: #5F625D;
+      --ink-faint: #7A7D78;
+      --line: #D8D9D5;
+      --line-light: #E4E5E1;
+      --moss: #2F5C4A;
+      --white: #FDFCFB;
+      --radius: 3px;
+      --radius-lg: 6px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
+      --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+      font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+    }
+    .deck { max-width: 1240px; margin: 0 auto; padding: var(--s7) var(--s5) var(--s9); }
+    .slide { margin-bottom: var(--s8); }
+    .slide-tag { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px 2px; }
+    .slide-num { font-size: 12px; color: #9a9d98; font-variant-numeric: tabular-nums; }
+    .slide-name { font-size: 13px; font-weight: 500; color: #8a8d88; }
+    .frame {
+      border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: 0 1px 2px rgba(28,30,27,0.05), 0 10px 28px rgba(28,30,27,0.05);
+      background: var(--white);
+    }
+    .sponsored {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #9a9d98;
+    }
+    .sponsored::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+    .foot-note { text-align: center; color: var(--ink-faint); font-size: 12px; }
+
+    /* ============ shared Readymag creatives ============ */
+    .rm-ad { display: flex; flex-direction: column; background: var(--white); }
+    .rm-ad .k { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin: 0; }
+    .rm-ad .h { margin: 0; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .rm-ad .b { display: inline-block; font-size: 12px; font-weight: 600; padding: 8px 14px; border-radius: 3px; }
+
+    /* ============ 01 · Grid & Ink ============ */
+    .gi { background: #FAF8F3; color: #211F1A; font-family: 'Spectral', Georgia, serif; }
+    .gi-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 40px; border-bottom: 1px solid #E3DFD4;
+      font-family: 'Schibsted Grotesk', sans-serif;
+    }
+    .gi-mark { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; font-family: 'Schibsted Grotesk', sans-serif; }
+    .gi-links { display: flex; gap: 22px; font-size: 12.5px; color: #6B675C; list-style: none; margin: 0; padding: 0; }
+    .gi-issue { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #8B8676; }
+    .gi-body { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 48px; padding: 44px 40px 56px; max-width: 1080px; margin: 0 auto; }
+    .gi-kicker { font-family: 'Schibsted Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A0522D; margin: 0 0 14px; }
+    .gi-h1 { font-size: 44px; line-height: 1.08; font-weight: 500; letter-spacing: -0.015em; margin: 0 0 14px; max-width: 560px; }
+    .gi-meta { font-family: 'Schibsted Grotesk', sans-serif; font-size: 12px; color: #8B8676; margin: 0 0 26px; }
+    .gi-cols { column-count: 2; column-gap: 32px; font-size: 15.5px; line-height: 1.72; color: #3A372E; max-width: 620px; }
+    .gi-cols p { margin: 0 0 16px; }
+    .gi-cols p:first-child::first-letter { font-size: 46px; float: left; line-height: 0.9; padding: 4px 8px 0 0; font-weight: 500; }
+    .gi-quote { font-style: italic; font-size: 19px; line-height: 1.5; color: #55503F; border-left: 2px solid #C9C2B0; padding-left: 18px; margin: 22px 0; }
+    .gi-rail { border-left: 1px solid #E3DFD4; padding-left: 32px; }
+    .gi-ad-label { margin: 0 0 10px; font-family: 'Schibsted Grotesk', sans-serif; }
+    .gi-ad {
+      width: 250px; height: 500px; border: 1px solid #D9D4C6; background: var(--white);
+      padding: 26px 24px; display: flex; flex-direction: column;
+    }
+    .gi-ad .k { color: #1C1E1B; }
+    .gi-ad .h { font-family: 'Schibsted Grotesk', sans-serif; font-size: 27px; margin-top: 14px; }
+    .gi-ad .sub { font-family: 'Spectral', serif; font-size: 13.5px; line-height: 1.6; color: #6B675C; margin: 14px 0 0; }
+    .gi-ad .b { margin-top: auto; background: #1C1E1B; color: #FAF8F3; text-align: center; font-family: 'Schibsted Grotesk', sans-serif; }
+    .gi-ad .fine { font-family: 'Schibsted Grotesk', sans-serif; font-size: 10.5px; color: #A5A196; margin: 10px 0 0; text-align: center; }
+    .gi-rail-more { margin-top: 26px; }
+    .gi-rail-more h4 { font-family: 'Schibsted Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8B8676; margin: 0 0 12px; }
+    .gi-rail-more a { display: block; font-size: 14.5px; line-height: 1.45; padding: 10px 0; border-top: 1px solid #E9E5DA; color: #3A372E; }
+
+    /* ============ 02 · Indie Stack ============ */
+    .ist { background: #FFFFFF; color: #17191C; }
+    .ist-top { background: #17191C; color: #E8E9EA; padding: 12px 32px; display: flex; align-items: center; justify-content: space-between; }
+    .ist-mark { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+    .ist-mark span { color: #4ADE80; }
+    .ist-links { display: flex; gap: 20px; font-size: 12px; color: #9BA0A6; }
+    .ist-ticker { background: #F2F3F4; border-bottom: 1px solid #E2E4E6; padding: 7px 32px; font-size: 11.5px; color: #5C6167; display: flex; gap: 24px; }
+    .ist-ticker b { color: #17191C; font-weight: 600; }
+    .ist-main { padding: 28px 32px 0; max-width: 1020px; margin: 0 auto; }
+    .ist-adwrap { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 28px; }
+    .ist-ad {
+      width: 660px; height: 84px; border: 1px solid #D9DBDE; background: #101114;
+      display: flex; align-items: center; gap: 18px; padding: 0 22px;
+    }
+    .ist-ad .logo { font-size: 15px; font-weight: 700; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+    .ist-ad .msg { font-size: 15px; color: #C8CACE; flex: 1; }
+    .ist-ad .msg b { color: #fff; }
+    .ist-ad .cta { background: #4ADE80; color: #101114; font-size: 12.5px; font-weight: 700; padding: 9px 16px; border-radius: 4px; white-space: nowrap; }
+    .ist-grid { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr); gap: 20px; padding-bottom: 30px; }
+    .ist-card { border: 1px solid #E2E4E6; border-radius: 6px; overflow: hidden; }
+    .ist-card .shot { height: 120px; background: linear-gradient(135deg, #EEF0F2, #E2E5E8); border-bottom: 1px solid #E2E4E6; position: relative; }
+    .ist-card.lead .shot { height: 190px; background: linear-gradient(135deg, #E8F5EC, #D8EDE0); }
+    .shot i { position: absolute; inset: 18px; border: 1px solid rgba(23,25,28,0.14); border-radius: 4px; background: rgba(255,255,255,0.65); }
+    .ist-card .c-body { padding: 14px 16px 16px; }
+    .ist-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #2F855A; margin: 0 0 8px; }
+    .ist-card h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 6px; line-height: 1.3; }
+    .ist-card.lead h3 { font-size: 21px; }
+    .ist-card p { font-size: 12.5px; color: #5C6167; margin: 0; line-height: 1.55; }
+    .ist-footbar { border-top: 1px solid #E2E4E6; padding: 14px 32px; display: flex; justify-content: center; }
+    .ist-footad {
+      width: 660px; height: 60px; border: 1px solid #D9DBDE; border-radius: 4px; background: #FAFBFB;
+      display: flex; align-items: center; gap: 14px; padding: 0 16px;
+    }
+    .ist-footad .logo { font-size: 13px; font-weight: 700; }
+    .ist-footad .msg { font-size: 12.5px; color: #5C6167; flex: 1; }
+    .ist-footad .cta { font-size: 11.5px; font-weight: 600; color: #17191C; border: 1px solid #C9CCD0; padding: 6px 12px; border-radius: 4px; }
+
+    /* ============ 03 · Studio Notes newsletter ============ */
+    .sn { background: #EFEDE8; padding: 40px 0 48px; }
+    .sn-mail { max-width: 620px; margin: 0 auto; background: var(--white); border: 1px solid #DDDAD2; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(28,30,27,0.06); }
+    .sn-head { padding: 16px 22px; border-bottom: 1px solid #EAE8E1; display: flex; gap: 12px; align-items: center; }
+    .sn-av { width: 36px; height: 36px; border-radius: 50%; background: #21456B; color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .sn-from { font-size: 13px; font-weight: 600; }
+    .sn-from span { font-weight: 400; color: #8A877E; }
+    .sn-subj { font-size: 12px; color: #6B6860; margin-top: 1px; }
+    .sn-time { margin-left: auto; font-size: 11.5px; color: #A5A29A; white-space: nowrap; }
+    .sn-body { padding: 26px 30px 30px; }
+    .sn-wordmark { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #21456B; margin: 0 0 20px; }
+    .sn-h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; margin: 0 0 12px; }
+    .sn-body p { font-size: 14.5px; line-height: 1.7; color: #3C3A34; margin: 0 0 14px; }
+    .sn-ad { margin: 22px 0; border: 1px solid #DDE7E1; border-radius: 6px; background: #F0F5F2; padding: 20px 22px; display: flex; align-items: center; gap: 18px; }
+    .sn-ad .txt { flex: 1; }
+    .sn-ad .k { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--moss); margin: 0 0 5px; }
+    .sn-ad .h { font-size: 16.5px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 4px; color: #1C2B24; }
+    .sn-ad .d { font-size: 12.5px; color: #5F6E66; margin: 0; }
+    .sn-ad .b { background: var(--moss); color: #fff; font-size: 12.5px; font-weight: 600; padding: 9px 15px; border-radius: 4px; white-space: nowrap; }
+    .sn-ad .sponsored { position: relative; }
+    .sn-foot { border-top: 1px solid #EAE8E1; padding: 14px 30px; font-size: 11.5px; color: #A5A29A; }
+
+    /* ============ 04 · Readymag landing ============ */
+    .rm { background: #FFFFFF; color: #111212; }
+    .rm-nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 36px; border-bottom: 1px solid #ECECEC; }
+    .rm-mark { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .rm-links { display: flex; gap: 22px; font-size: 13px; color: #55585A; list-style: none; margin: 0; padding: 0; align-items: center; }
+    .rm-login { font-weight: 600; color: #111212; }
+    .rm-trial-sm { background: #111212; color: #fff; font-size: 12.5px; font-weight: 600; padding: 8px 14px; border-radius: 4px; }
+    .rm-hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px; padding: 56px 36px 60px; max-width: 1080px; margin: 0 auto; align-items: center; }
+    .rm-h1 { font-size: 52px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; margin: 0 0 18px; }
+    .rm-sub { font-size: 16px; line-height: 1.6; color: #55585A; margin: 0 0 26px; max-width: 420px; }
+    .rm-cta-row { display: flex; gap: 12px; align-items: center; }
+    .rm-cta { background: #111212; color: #fff; font-size: 14px; font-weight: 600; padding: 13px 22px; border-radius: 5px; }
+    .rm-cta-ghost { font-size: 14px; font-weight: 600; color: #111212; border: 1px solid #D8D8D8; padding: 12px 20px; border-radius: 5px; }
+    .rm-note { font-size: 12px; color: #9A9D9F; margin: 14px 0 0; }
+    .rm-canvas { border: 1px solid #E4E4E4; border-radius: 10px; background: #FAFAFA; padding: 14px; box-shadow: 0 12px 32px rgba(17,18,18,0.08); }
+    .rm-canvas-bar { display: flex; gap: 6px; margin-bottom: 12px; }
+    .rm-canvas-bar i { width: 9px; height: 9px; border-radius: 50%; background: #E0E0E0; }
+    .rm-canvas-grid { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 96px 72px; gap: 10px; }
+    .rm-tile { border-radius: 6px; }
+    .rm-t1 { grid-row: span 2; background: linear-gradient(160deg, #101212, #2A2E2C); position: relative; overflow: hidden; }
+    .rm-t1::after { content: 'Summer portfolio'; position: absolute; left: 14px; bottom: 12px; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: -0.01em; }
+    .rm-t2 { background: #E8DFD2; }
+    .rm-t3 { background: #CFE0D6; }
+    .rm-trail { margin-top: 12px; font-size: 11.5px; color: #9A9D9F; display: flex; align-items: center; gap: 8px; }
+    .rm-trail b { color: #55585A; font-weight: 600; }
+
+    /* ============ 05 · Trial day 1 ============ */
+    .tw { background: #FAFAFA; color: #111212; }
+    .tw-nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 36px; background: #fff; border-bottom: 1px solid #ECECEC; }
+    .tw-mark { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .tw-right { display: flex; align-items: center; gap: 16px; font-size: 12.5px; color: #55585A; }
+    .tw-av { width: 28px; height: 28px; border-radius: 50%; background: #111212; color: #fff; display: grid; place-items: center; font-size: 10.5px; font-weight: 700; }
+    .tw-body { max-width: 880px; margin: 0 auto; padding: 40px 36px 52px; }
+    .tw-h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 6px; }
+    .tw-sub { font-size: 14px; color: #55585A; margin: 0 0 26px; }
+    .tw-sub b { color: #111212; }
+    .tw-grid { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 18px; align-items: start; }
+    .tw-tpl { background: #fff; border: 1px solid #E7E7E7; border-radius: 10px; padding: 18px; }
+    .tw-tpl h3 { font-size: 13px; font-weight: 700; margin: 0 0 12px; }
+    .tw-tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .tw-t { border: 1px solid #E7E7E7; border-radius: 6px; overflow: hidden; }
+    .tw-t.sel { border: 2px solid #111212; }
+    .tw-t .prev { height: 74px; }
+    .tw-t:nth-child(1) .prev { background: linear-gradient(150deg, #141615, #333835); }
+    .tw-t:nth-child(2) .prev { background: #E8DFD2; }
+    .tw-t:nth-child(3) .prev { background: #CFE0D6; }
+    .tw-t .tn { font-size: 11px; padding: 7px 9px; color: #55585A; background: #fff; border-top: 1px solid #EFEFEF; }
+    .tw-check { background: #fff; border: 1px solid #E7E7E7; border-radius: 10px; padding: 18px; }
+    .tw-check h3 { font-size: 13px; font-weight: 700; margin: 0 0 12px; }
+    .tw-step { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-top: 1px solid #F0F0F0; font-size: 12.5px; }
+    .tw-step:first-of-type { border-top: 0; }
+    .tw-step .box { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid #C9C9C9; flex-shrink: 0; margin-top: 1px; display: grid; place-items: center; }
+    .tw-step.done .box { background: #111212; border-color: #111212; }
+    .tw-step.done .box::after { content: '✓'; color: #fff; font-size: 10px; }
+    .tw-step .st { color: #111212; }
+    .tw-step .sd { color: #9A9D9F; font-size: 11px; }
+    .tw-step.done .st { color: #9A9D9F; text-decoration: line-through; }
+
+    @media (max-width: 900px) {
+      .gi-body, .rm-hero, .tw-grid { grid-template-columns: 1fr; }
+      .gi-rail { border-left: 0; padding-left: 0; }
+      .gi-cols { column-count: 1; }
+      .ist-grid { grid-template-columns: 1fr; }
+      .ist-ad, .ist-footad { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- ============ 01 · Grid & Ink article ============ -->
+  <section class="slide">
+    <div class="slide-tag"><span class="slide-num">01</span><span class="slide-name">Grid &amp; Ink — article page · sidebar unit, in context</span></div>
+    <div class="frame gi">
+      <nav class="gi-nav">
+        <div class="gi-mark">Grid &amp; Ink</div>
+        <ul class="gi-links"><li>Journal</li><li>Studio visits</li><li>Type</li><li>Subscribe</li></ul>
+        <div class="gi-issue">Issue 41 — Winter</div>
+      </nav>
+      <div class="gi-body">
+        <article>
+          <p class="gi-kicker">Field notes</p>
+          <h1 class="gi-h1">The grid is a promise, not a cage</h1>
+          <p class="gi-meta">By Lena Fischer · 8 min read · November 28</p>
+          <div class="gi-cols">
+            <p>Every studio I visited this season kept a column ruler taped to the monitor. Some had inherited it from a teacher; others had bought it at a paper shop in Leipzig for the price of a coffee. The ruler was never used the way the manual suggests. It sat at the left edge of the screen like a promise you make to yourself before the work begins.</p>
+            <p>The interesting studios were the ones who broke the grid on purpose — and could explain, in one sentence, exactly what the break was for. A broken column is an argument. A broken column with no argument is just a mistake with confidence.</p>
+            <p class="gi-quote">“Layout is how you say ‘this matters’ without saying anything at all.”</p>
+            <p>What stayed with me is the quietness of it. No studio was performing creativity. The work was simply arranged, the way a kitchen is arranged before service. The grid held because the people holding it agreed, silently, that the reader deserved order.</p>
+          </div>
+        </article>
+        <aside class="gi-rail">
+          <p class="gi-ad-label sponsored">Sponsored</p>
+          <div class="gi-ad rm-ad">
+            <p class="k">Readymag</p>
+            <p class="h">Design your site, not your codebase.</p>
+            <p class="sub">A design tool for people who think in layouts. Templates by working studios, no plugins, no dependencies.</p>
+            <span class="b">Start free trial</span>
+            <p class="fine">14 days free · no card required</p>
+          </div>
+          <div class="gi-rail-more">
+            <h4>More in Issue 41</h4>
+            <a href="#">A studio of two, publishing quarterly for eleven years</a>
+            <a href="#">Why every rebrand looks the same in November</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 · Indie Stack homepage ============ -->
+  <section class="slide">
+    <div class="slide-tag"><span class="slide-num">02</span><span class="slide-name">Indie Stack — homepage · leaderboard + footer bar</span></div>
+    <div class="frame ist">
+      <div class="ist-top">
+        <div class="ist-mark">Indie<span>Stack</span></div>
+        <div class="ist-links"><span>Reviews</span><span>Tools</span><span>Essays</span><span>Jobs board</span><span>Subscribe</span></div>
+      </div>
+      <div class="ist-ticker">
+        <span><b>New:</b> 14 tiny CMS options tested on a $5 VPS</span>
+        <span><b>Essay:</b> The case for boring infrastructure</span>
+        <span><b>Issue:</b> 212 · Dec 2026</span>
+      </div>
+      <div class="ist-main">
+        <div class="ist-adwrap">
+          <div class="ist-ad">
+            <span class="logo">Readymag</span>
+            <span class="msg"><b>Design your site, not your codebase.</b> Templates by working studios.</span>
+            <span class="cta">Start free trial</span>
+          </div>
+          <span class="sponsored">Sponsored · via Vitrine</span>
+        </div>
+        <div class="ist-grid">
+          <div class="ist-card lead">
+            <div class="shot"><i></i></div>
+            <div class="c-body">
+              <p class="ist-tag">Review</p>
+              <h3>A tiny CMS that fits in a gist — and stays there</h3>
+              <p>We ran a production journal on 400 lines of config for three months. Here is what broke, what didn’t, and why we kept it.</p>
+            </div>
+          </div>
+          <div class="ist-card">
+            <div class="shot"><i></i></div>
+            <div class="c-body">
+              <p class="ist-tag">Tool</p>
+              <h3>Static forms without a backend</h3>
+              <p>Three options compared on spam, latency and export.</p>
+            </div>
+          </div>
+          <div class="ist-card">
+            <div class="shot"><i></i></div>
+            <div class="c-body">
+              <p class="ist-tag">Essay</p>
+              <h3>The case for boring infrastructure</h3>
+              <p>Postgres, cron, and the freedom that comes from predictability.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ist-footbar">
+        <div class="ist-footad">
+          <span class="logo">Readymag</span>
+          <span class="msg">Your portfolio, live in an hour.</span>
+          <span class="cta">Try it free</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 · Studio Notes newsletter ============ -->
+  <section class="slide">
+    <div class="slide-tag"><span class="slide-num">03</span><span class="slide-name">Studio Notes — weekly letter · native unit in the email</span></div>
+    <div class="frame">
+      <div class="sn">
+        <div class="sn-mail">
+          <div class="sn-head">
+            <div class="sn-av">SN</div>
+            <div>
+              <div class="sn-from">Studio Notes <span>&lt;hello@studionotes.co&gt;</span></div>
+              <div class="sn-subj">How small studios price work (and the one they forgot)</div>
+            </div>
+            <div class="sn-time">9:41 AM</div>
+          </div>
+          <div class="sn-body">
+            <p class="sn-wordmark">Studio Notes · 212</p>
+            <h2 class="sn-h1">How small studios price work — and the one they forgot</h2>
+            <p>This week I asked eleven studio owners one question: what does a day of your studio’s time actually cost? The answers ranged from €800 to €4,000, and the spread had almost nothing to do with talent.</p>
+            <p>The studios that priced confidently shared a habit. They counted the invisible hours — the revisions, the waiting, the accounts admin — before quoting, not after.</p>
+            <div class="sn-ad">
+              <div class="txt">
+                <p class="k">Readymag</p>
+                <p class="h">Design your site, not your codebase.</p>
+                <p class="d">A layout-first website tool from the team behind hundreds of studio sites. 14 days free.</p>
+              </div>
+              <span class="b">Start free trial</span>
+            </div>
+            <p style="margin-top:0"><span class="sponsored" style="display:block; margin:-14px 0 14px">Sponsored</span></p>
+            <p>One owner put it best: “We stopped selling days and started selling outcomes with a safety net.” The safety net, it turned out, was the part everyone had been underpricing.</p>
+            <p>Full breakdown of the eleven answers, plus a pricing worksheet, inside.</p>
+          </div>
+          <div class="sn-foot">You receive this because you subscribed at studionotes.co · Unsubscribe · View in browser</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 · Readymag landing ============ -->
+  <section class="slide">
+    <div class="slide-tag"><span class="slide-num">04</span><span class="slide-name">Readymag.com — where the click lands · trial sign-up</span></div>
+    <div class="frame rm">
+      <nav class="rm-nav">
+        <div class="rm-mark">Readymag</div>
+        <ul class="rm-links"><li>Products</li><li>Pricing</li><li>Examples</li><li class="rm-login">Log in</li><li><span class="rm-trial-sm">Start free trial</span></li></ul>
+      </nav>
+      <div class="rm-hero">
+        <div>
+          <h1 class="rm-h1">Make websites without limits.</h1>
+          <p class="rm-sub">The design tool for portfolios, lookbooks and brand sites. No code, no plugins — just layouts that work.</p>
+          <div class="rm-cta-row">
+            <span class="rm-cta">Start free trial</span>
+            <span class="rm-cta-ghost">See examples</span>
+          </div>
+          <p class="rm-note">14 days free · no card required · cancel anytime</p>
+        </div>
+        <div class="rm-canvas">
+          <div class="rm-canvas-bar"><i></i><i></i><i></i></div>
+          <div class="rm-canvas-grid">
+            <div class="rm-tile rm-t1"></div>
+            <div class="rm-tile rm-t2"></div>
+            <div class="rm-tile rm-t3"></div>
+          </div>
+          <div class="rm-trail"><b>You are here:</b> readymag.com · arrived via Grid &amp; Ink · trial started today</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 · Trial day 1 ============ -->
+  <section class="slide">
+    <div class="slide-tag"><span class="slide-num">05</span><span class="slide-name">Readymag account — trial day 1 · the sign-up paid off</span></div>
+    <div class="frame tw">
+      <nav class="tw-nav">
+        <div class="tw-mark">Readymag</div>
+        <div class="tw-right"><span>Projects</span><span>Templates</span><span>Account</span><div class="tw-av">MV</div></div>
+      </nav>
+      <div class="tw-body">
+        <h1 class="tw-h1">Welcome, Marta.</h1>
+        <p class="tw-sub">Your 14-day trial started today — <b>13 days left</b>. Pick a template and your site is live tonight.</p>
+        <div class="tw-grid">
+          <div class="tw-tpl">
+            <h3>Start from a template</h3>
+            <div class="tw-tpl-grid">
+              <div class="tw-t sel"><div class="prev"></div><div class="tn">Atelier — portfolio</div></div>
+              <div class="tw-t"><div class="prev"></div><div class="tn">Folio — editorial</div></div>
+              <div class="tw-t"><div class="prev"></div><div class="tn">Studio — agency</div></div>
+            </div>
+          </div>
+          <div class="tw-check">
+            <h3>First steps</h3>
+            <div class="tw-step done"><span class="box"></span><div><div class="st">Create your account</div><div class="sd">Signed up via Grid &amp; Ink</div></div></div>
+            <div class="tw-step done"><span class="box"></span><div><div class="st">Pick a template</div><div class="sd">Atelier — portfolio</div></div></div>
+            <div class="tw-step"><span class="box"></span><div><div class="st">Add your work</div><div class="sd">6 projects recommended</div></div></div>
+            <div class="tw-step"><span class="box"></span><div><div class="st">Connect a domain</div><div class="sd">readymag.page until then</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot-note">Vitrine — the ad experience · reader sees 01–03, clicks, lands on 04, converts on 05 · fictional data</p>
+</div>
+</body>
+</html>
