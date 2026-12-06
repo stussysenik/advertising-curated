@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitrine — Client app demo: Readymag</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F5F2;
+      --paper-warm: #F2F0EC;
+      --ink: #1C1E1B;
+      --ink-muted: #5F625D;
+      --ink-faint: #7A7D78;
+      --line: #D8D9D5;
+      --line-light: #E4E5E1;
+      --moss: #2F5C4A;
+      --moss-soft: #E7EEEA;
+      --moss-pale: #F0F5F2;
+      --white: #FDFCFB;
+      --danger: #8A4A3A;
+      --danger-soft: #F1E7E3;
+      --amber: #8A6A2F;
+      --amber-soft: #F3EDDF;
+      --radius: 3px;
+      --radius-lg: 6px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
+      --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+      font-size: 13px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+    }
+    .deck { max-width: 1240px; margin: 0 auto; padding: var(--s7) var(--s5) var(--s9); }
+
+    .slide { margin-bottom: var(--s8); }
+    .slide-tag {
+      display: flex; align-items: baseline; gap: 10px;
+      margin: 0 0 var(--s3) 2px;
+    }
+    .slide-num { font-size: 12px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+    .slide-name { font-size: 13px; font-weight: 500; color: var(--ink-muted); }
+
+    /* ---- App frame ---- */
+    .app {
+      display: grid; grid-template-columns: 216px minmax(0, 1fr);
+      background: var(--white);
+      border: 1px solid var(--line); border-radius: var(--radius-lg);
+      overflow: hidden; min-height: 560px;
+      box-shadow: 0 1px 2px rgba(28,30,27,0.05), 0 8px 24px rgba(28,30,27,0.04);
+    }
+    .sidebar {
+      background: var(--paper-warm); border-right: 1px solid var(--line-light);
+      padding: var(--s4) var(--s3); display: flex; flex-direction: column; gap: var(--s5);
+    }
+    .side-mark {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 600; letter-spacing: -0.01em;
+      padding: 4px 10px;
+    }
+    .side-mark i { width: 7px; height: 7px; border-radius: 50%; background: var(--moss); }
+    .side-nav { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+    .side-nav a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 10px; border-radius: var(--radius);
+      color: var(--ink-muted); font-size: 13px;
+    }
+    .side-nav a svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.4; flex-shrink: 0; }
+    .side-nav a.on { background: var(--white); color: var(--ink); font-weight: 500; box-shadow: 0 0 0 1px var(--line-light); }
+    .side-foot { margin-top: auto; padding: 10px; border-top: 1px solid var(--line-light); font-size: 12px; color: var(--ink-faint); display:flex; align-items:center; gap:8px; }
+    .side-foot i { width: 6px; height: 6px; border-radius: 50%; background: var(--moss); flex-shrink: 0; }
+
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
+      padding: 0 var(--s5); height: 52px; border-bottom: 1px solid var(--line-light);
+      background: var(--white); flex-shrink: 0;
+    }
+    .crumbs { font-size: 13px; color: var(--ink-muted); display: flex; gap: 8px; align-items: center; }
+    .crumbs b { color: var(--ink); font-weight: 500; }
+    .crumbs .sep { color: var(--line); }
+    .top-right { display: flex; align-items: center; gap: var(--s3); }
+    .search {
+      display: flex; align-items: center; gap: 8px; width: 220px;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 6px 10px; color: var(--ink-faint); font-size: 12px; background: var(--paper);
+    }
+    .bell { position: relative; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: var(--radius); display: grid; place-items: center; }
+    .bell svg { width: 14px; height: 14px; stroke: var(--ink-muted); fill: none; stroke-width: 1.4; }
+    .bell em { position: absolute; top: 5px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--moss); border: 1.5px solid var(--white); }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 50%; background: var(--moss-soft); color: var(--moss);
+      display: grid; place-items: center; font-size: 11px; font-weight: 600;
+    }
+
+    .page { padding: var(--s5) var(--s5) var(--s6); flex: 1; min-width: 0; }
+    .page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s5); flex-wrap: wrap; }
+    h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 2px; }
+    .page-sub { font-size: 12px; color: var(--ink-faint); margin: 0; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 13px; border-radius: var(--radius); font-size: 12.5px; font-weight: 500;
+      border: 1px solid transparent; white-space: nowrap; cursor: pointer;
+    }
+    .btn-dark { background: var(--ink); color: var(--paper); }
+    .btn-ghost { border-color: var(--line); color: var(--ink); background: var(--white); }
+    .btn-moss { background: var(--moss); color: var(--white); }
+    .btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+    .btn-mini { padding: 4px 10px; font-size: 12px; }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 2px 9px; border-radius: 20px; font-size: 11.5px; font-weight: 500;
+      border: 1px solid var(--line);
+    }
+    .chip i { width: 5px; height: 5px; border-radius: 50%; }
+    .chip.live { background: var(--moss-pale); border-color: #CBDCD3; color: var(--moss); }
+    .chip.live i { background: var(--moss); }
+    .chip.paused { background: var(--amber-soft); border-color: #E0D5BC; color: var(--amber); }
+    .chip.paused i { background: var(--amber); }
+    .chip.draft { background: var(--paper); color: var(--ink-muted); }
+    .chip.draft i { background: var(--ink-faint); }
+    .chip.ended { background: var(--paper); color: var(--ink-faint); border-color: var(--line-light); }
+    .chip.ended i { background: var(--line); }
+    .chip.ok { background: var(--moss-pale); border-color: #CBDCD3; color: var(--moss); }
+    .chip.review { background: var(--amber-soft); border-color: #E0D5BC; color: var(--amber); }
+    .chip.no { background: var(--danger-soft); border-color: #E0CCC5; color: var(--danger); }
+
+    /* KPI cards */
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--s3); margin-bottom: var(--s5); }
+    .kpi { border: 1px solid var(--line-light); border-radius: var(--radius-lg); padding: var(--s4); background: var(--white); }
+    .kpi .k-label { font-size: 12px; color: var(--ink-faint); margin: 0 0 6px; }
+    .kpi .k-value { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin: 0; font-variant-numeric: tabular-nums; }
+    .kpi .k-delta { font-size: 11.5px; margin: 4px 0 0; color: var(--moss); font-variant-numeric: tabular-nums; }
+    .kpi .k-delta.flat { color: var(--ink-faint); }
+
+    .card { border: 1px solid var(--line-light); border-radius: var(--radius-lg); background: var(--white); }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line-light); }
+    .card-head h3 { font-size: 13px; font-weight: 600; margin: 0; }
+    .card-head .more { font-size: 12px; color: var(--ink-muted); }
+    .card-body { padding: var(--s4); }
+
+    .grid-2 { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: var(--s3); align-items: start; }
+
+    /* bar chart */
+    .bars { display: flex; align-items: flex-end; gap: 7px; height: 120px; padding-top: var(--s2); }
+    .bars b { flex: 1; background: var(--moss-soft); border-radius: 2px 2px 0 0; min-height: 6px; position: relative; }
+    .bars b.hi { background: var(--moss); }
+    .bars-x { display: flex; gap: 7px; margin-top: 6px; }
+    .bars-x span { flex: 1; text-align: center; font-size: 10px; color: var(--ink-faint); }
+
+    /* spend meter */
+    .meter { height: 8px; border-radius: 4px; background: var(--paper-warm); overflow: hidden; margin: 10px 0 8px; }
+    .meter i { display: block; height: 100%; background: var(--moss); border-radius: 4px; }
+    .meter-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+    /* tables */
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { text-align: left; font-weight: 500; font-size: 11.5px; color: var(--ink-faint); padding: 9px var(--s4); border-bottom: 1px solid var(--line-light); white-space: nowrap; }
+    td { padding: 11px var(--s4); border-bottom: 1px solid var(--line-light); vertical-align: middle; }
+    tr:last-child td { border-bottom: 0; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .t-name { font-weight: 500; }
+    .t-sub { color: var(--ink-faint); font-size: 11.5px; }
+
+    /* toggle */
+    .toggle { width: 30px; height: 17px; border-radius: 10px; background: var(--line); position: relative; display: inline-block; vertical-align: middle; }
+    .toggle.on { background: var(--moss); }
+    .toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: var(--white); transition: left .15s; }
+    .toggle.on::after { left: 15px; }
+
+    /* creative thumbs */
+    .assets { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--s3); }
+    .asset { border: 1px solid var(--line-light); border-radius: var(--radius-lg); overflow: hidden; background: var(--white); }
+    .thumb { height: 132px; display: grid; place-items: center; border-bottom: 1px solid var(--line-light); }
+    .thumb.a1 { background: #EDEBE6; }
+    .thumb.a2 { background: #E4E9E6; }
+    .thumb.a3 { background: #E9E6E0; }
+    .ad-unit { width: 74%; border: 1px solid rgba(28,30,27,0.14); background: var(--white); padding: 12px; box-shadow: 0 1px 3px rgba(28,30,27,0.08); }
+    .ad-unit .au-k { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 6px; }
+    .ad-unit .au-h { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 8px; line-height: 1.25; }
+    .ad-unit .au-b { display: inline-block; font-size: 10px; font-weight: 500; padding: 4px 9px; border-radius: 2px; }
+    .au-b.dark { background: var(--ink); color: var(--paper); }
+    .au-b.moss { background: var(--moss); color: var(--white); }
+    .ad-unit.mossy { background: var(--moss); border-color: var(--moss); }
+    .ad-unit.mossy .au-k { color: #B9CFC5; }
+    .ad-unit.mossy .au-h { color: var(--white); }
+    .asset-meta { padding: 10px var(--s3) var(--s3); display: flex; flex-direction: column; gap: 6px; }
+    .asset-row { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); }
+    .asset-name { font-size: 12.5px; font-weight: 500; }
+    .asset-sub { font-size: 11px; color: var(--ink-faint); }
+    .dropzone {
+      border: 1px dashed var(--line); border-radius: var(--radius-lg);
+      display: grid; place-items: center; color: var(--ink-faint); font-size: 12.5px;
+      min-height: 190px; text-align: center; padding: var(--s4);
+    }
+
+    /* form */
+    .form-grid { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: var(--s5); align-items: start; }
+    .field { margin-bottom: var(--s4); }
+    .field label { display: block; font-size: 12px; font-weight: 500; margin-bottom: 6px; }
+    .input, .select {
+      width: 100%; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--white); padding: 8px 11px; font-size: 13px; color: var(--ink);
+      display: flex; align-items: center; justify-content: space-between; gap: var(--s2);
+    }
+    .input .ph { color: var(--ink-faint); }
+    .select svg { width: 12px; height: 12px; stroke: var(--ink-faint); fill: none; stroke-width: 1.6; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+    .hint { font-size: 11.5px; color: var(--ink-faint); margin: 5px 0 0; }
+    .tag-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 20px; padding: 3px 10px; font-size: 12px; margin: 0 6px 6px 0; background: var(--paper); }
+    .tag-chip x { color: var(--ink-faint); font-size: 11px; }
+    .file-row { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line-light); border-radius: var(--radius); padding: 8px 11px; margin-bottom: 6px; font-size: 12.5px; }
+    .file-row .f-ico { width: 26px; height: 26px; border-radius: var(--radius); background: var(--moss-soft); color: var(--moss); display: grid; place-items: center; font-size: 10px; font-weight: 600; flex-shrink: 0; }
+    .file-row .f-size { margin-left: auto; color: var(--ink-faint); font-size: 11.5px; }
+    .summary-line { display: flex; justify-content: space-between; gap: var(--s3); padding: 9px 0; border-bottom: 1px solid var(--line-light); font-size: 12.5px; }
+    .summary-line:last-child { border-bottom: 0; }
+    .summary-line .sl { color: var(--ink-muted); }
+    .summary-line .sv { font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    /* approvals */
+    .approve-row { display: flex; align-items: center; gap: var(--s3); padding: 10px 0; border-bottom: 1px solid var(--line-light); }
+    .approve-row:last-child { border-bottom: 0; }
+    .approve-row .a-pub { font-weight: 500; font-size: 12.5px; }
+    .approve-row .a-sub { font-size: 11.5px; color: var(--ink-faint); }
+    .approve-row .a-actions { margin-left: auto; display: flex; gap: 6px; }
+
+    /* reporting bars inline */
+    .mini-bar { display: inline-block; height: 6px; border-radius: 3px; background: var(--moss-soft); vertical-align: middle; width: 90px; overflow: hidden; }
+    .mini-bar i { display: block; height: 100%; background: var(--moss); border-radius: 3px; }
+
+    .foot-note { text-align: center; color: var(--ink-faint); font-size: 12px; padding-top: var(--s2); }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .grid-2, .form-grid { grid-template-columns: 1fr; }
+      .assets { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- ============ 01 · OVERVIEW ============ -->
+  <section class="slide">
+    <div class="slide-tag"><span class="slide-num">01</span><span class="slide-name">Overview</span></div>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="side-mark"><i></i>Vitrine</div>
+        <ul class="side-nav">
+          <li><a class="on" href="#"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Overview</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><path d="M3 3h10M3 8h10M3 13h6"/></svg>Campaigns</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><circle cx="6" cy="7" r="1.4"/><path d="M3 12l3.5-3.5 2.5 2.5 2-2 2 2"/></svg>Creatives</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><circle cx="6" cy="6" r="2.5"/><path d="M2 13c0-2.2 1.8-4 4-4s4 1.8 4 4"/><circle cx="11.5" cy="5.5" r="2"/><path d="M11 9.5c1.9.2 3.2 1.7 3.2 3.5"/></svg>Publishers</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><path d="M2.5 13.5v-4M6.5 13.5v-8M10.5 13.5v-5.5M14.5 13.5v-9"/></svg>Reporting</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" rx="1"/><path d="M2 7h12"/></svg>Billing</a></li>
+        </ul>
+        <div class="side-foot"><i></i>5 publishers live</div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <div class="crumbs">Readymag <span class="sep">/</span> <b>Overview</b></div>
+          <div class="top-right">
+            <div class="search">Search placements, publishers…</div>
+            <div class="bell"><svg viewBox="0 0 16 16"><path d="M8 2.5a4 4 0 0 1 4 4v3l1.2 2H2.8L4 9.5v-3a4 4 0 0 1 4-4z"/><path d="M6.8 13.5a1.3 1.3 0 0 0 2.4 0"/></svg><em></em></div>
+            <div class="avatar">MV</div>
+          </div>
+        </div>
+        <div class="page">
+          <div class="page-head">
+            <div>
+              <h1>Overview</h1>
+              <p class="page-sub">Flight Nov 4 – Dec 15 · day 32 of 42 · updated 4 minutes ago</p>
+            </div>
+            <button class="btn btn-ghost">Nov 4 – Dec 15 <svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><p class="k-label">Impressions</p><p class="k-value">612,480</p><p class="k-delta">+18% vs. first 14 days</p></div>
+            <div class="kpi"><p class="k-label">Clicks · CTR</p><p class="k-value">7,942</p><p class="k-delta">1.30% CTR · network avg 0.42%</p></div>
+            <div class="kpi"><p class="k-label">Trial sign-ups</p><p class="k-value">412</p><p class="k-delta">$29.13 per sign-up</p></div>
+            <div class="kpi"><p class="k-label">Spend</p><p class="k-value">$8,214</p><p class="k-delta flat">of $12,000 · 68%</p></div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><h3>Impressions — last 14 days</h3><span class="more">Daily</span></div>
+              <div class="card-body">
+                <div class="bars">
+                  <b style="height:34%"></b><b style="height:41%"></b><b style="height:38%"></b><b style="height:47%"></b><b style="height:52%"></b><b style="height:44%"></b><b style="height:58%"></b><b style="height:63%"></b><b style="height:60%"></b><b style="height:71%"></b><b style="height:78%"></b><b style="height:74%"></b><b style="height:86%" class="hi"></b><b style="height:95%" class="hi"></b>
+                </div>
+                <div class="bars-x"><span>11/23</span><span></span><span></span><span>11/26</span><span></span><span></span><span>11/29</span><span></span><span></span><span>12/2</span><span></span><span></span><span>12/5</span><span>today</span></div>
+                <div class="meter-row" style="margin-top:14px"><span>Budget pace</span><span>$8,214 spent · $3,786 left · 10 days remaining</span></div>
+                <div class="meter"><i style="width:68%"></i></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Publisher approvals</h3><span class="more">2 waiting</span></div>
+              <div class="card-body">
+                <div class="approve-row">
+                  <div><div class="a-pub">Frame Rate</div><div class="a-sub">Homepage takeover · requested Dec 4</div></div>
+                  <div class="a-actions"><button class="btn btn-moss btn-mini">Approve</button><button class="btn btn-ghost btn-mini">Review</button></div>
+                </div>
+                <div class="approve-row">
+                  <div><div class="a-pub">The Quiet Web</div><div class="a-sub">Newsletter unit · requested Dec 5</div></div>
+                  <div class="a-actions"><button class="btn btn-moss btn-mini">Approve</button><button class="btn btn-ghost btn-mini">Review</button></div>
+                </div>
+                <div class="approve-row">
+                  <div><div class="a-pub">Grid &amp; Ink</div><div class="a-sub">New placement: index interstitial</div></div>
+                  <div class="a-actions"><button class="btn btn-ghost btn-mini">Decline</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 · CAMPAIGNS ============ -->
+  <section class="slide">
+    <div class="slide-tag"><span class="slide-num">02</span><span class="slide-name">Campaigns</span></div>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="side-mark"><i></i>Vitrine</div>
+        <ul class="side-nav">
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Overview</a></li>
+          <li><a class="on" href="#"><svg viewBox="0 0 16 16"><path d="M3 3h10M3 8h10M3 13h6"/></svg>Campaigns</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><circle cx="6" cy="7" r="1.4"/><path d="M3 12l3.5-3.5 2.5 2.5 2-2 2 2"/></svg>Creatives</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><circle cx="6" cy="6" r="2.5"/><path d="M2 13c0-2.2 1.8-4 4-4s4 1.8 4 4"/><circle cx="11.5" cy="5.5" r="2"/><path d="M11 9.5c1.9.2 3.2 1.7 3.2 3.5"/></svg>Publishers</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><path d="M2.5 13.5v-4M6.5 13.5v-8M10.5 13.5v-5.5M14.5 13.5v-9"/></svg>Reporting</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" rx="1"/><path d="M2 7h12"/></svg>Billing</a></li>
+        </ul>
+        <div class="side-foot"><i></i>5 publishers live</div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <div class="crumbs">Readymag <span class="sep">/</span> <b>Campaigns</b></div>
+          <div class="top-right">
+            <div class="search">Search placements, publishers…</div>
+            <div class="bell"><svg viewBox="0 0 16 16"><path d="M8 2.5a4 4 0 0 1 4 4v3l1.2 2H2.8L4 9.5v-3a4 4 0 0 1 4-4z"/><path d="M6.8 13.5a1.3 1.3 0 0 0 2.4 0"/></svg><em></em></div>
+            <div class="avatar">MV</div>
+          </div>
+        </div>
+        <div class="page">
+          <div class="page-head">
+            <div>
+              <h1>Campaigns</h1>
+              <p class="page-sub">4 campaigns · 1 live · $12,000 committed this flight</p>
+            </div>
+            <button class="btn btn-dark"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>New campaign</button>
+          </div>
+          <div class="card">
+            <table>
+              <thead><tr><th>Campaign</th><th>Goal</th><th>Flight</th><th class="num">Budget</th><th class="num">Spent</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div class="t-name">Trial sign-ups — Winter</div><div class="t-sub">5 publishers · flat $18 CPM</div></td>
+                  <td>Trial sign-ups</td><td>Nov 4 – Dec 15</td>
+                  <td class="num">$12,000</td><td class="num">$8,214</td>
+                  <td><span class="chip live"><i></i>Live</span></td>
+                  <td class="num"><button class="btn btn-ghost btn-mini">Manage</button></td>
+                </tr>
+                <tr>
+                  <td><div class="t-name">Portfolio templates</div><div class="t-sub">2 publishers · flat $16 CPM</div></td>
+                  <td>Trial sign-ups</td><td>Paused Oct 20</td>
+                  <td class="num">$4,500</td><td class="num">$2,870</td>
+                  <td><span class="chip paused"><i></i>Paused</span></td>
+                  <td class="num"><button class="btn btn-ghost btn-mini">Manage</button></td>
+                </tr>
+                <tr>
+                  <td><div class="t-name">Brand refresh launch</div><div class="t-sub">Draft · no publishers selected</div></td>
+                  <td>Awareness</td><td>Planned Jan 12</td>
+                  <td class="num">$9,000</td><td class="num">—</td>
+                  <td><span class="chip draft"><i></i>Draft</span></td>
+                  <td class="num"><button class="btn btn-ghost btn-mini">Edit</button></td>
+                </tr>
+                <tr>
+                  <td><div class="t-name">Agency directory</div><div class="t-sub">3 publishers · $14 CPM</div></td>
+                  <td>Lead gen</td><td>Aug 5 – Sep 30</td>
+                  <td class="num">$6,000</td><td class="num">$5,940</td>
+                  <td><span class="chip ended"><i></i>Ended</span></td>
+                  <td class="num"><button class="btn btn-ghost btn-mini">Report</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 · NEW CAMPAIGN ============ -->
+  <section class="slide">
+    <div class="slide-tag"><span class="slide-num">03</span><span class="slide-name">New campaign</span></div>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="side-mark"><i></i>Vitrine</div>
+        <ul class="side-nav">
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Overview</a></li>
+          <li><a class="on" href="#"><svg viewBox="0 0 16 16"><path d="M3 3h10M3 8h10M3 13h6"/></svg>Campaigns</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><circle cx="6" cy="7" r="1.4"/><path d="M3 12l3.5-3.5 2.5 2.5 2-2 2 2"/></svg>Creatives</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><circle cx="6" cy="6" r="2.5"/><path d="M2 13c0-2.2 1.8-4 4-4s4 1.8 4 4"/><circle cx="11.5" cy="5.5" r="2"/><path d="M11 9.5c1.9.2 3.2 1.7 3.2 3.5"/></svg>Publishers</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><path d="M2.5 13.5v-4M6.5 13.5v-8M10.5 13.5v-5.5M14.5 13.5v-9"/></svg>Reporting</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" rx="1"/><path d="M2 7h12"/></svg>Billing</a></li>
+        </ul>
+        <div class="side-foot"><i></i>5 publishers live</div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <div class="crumbs">Readymag <span class="sep">/</span> Campaigns <span class="sep">/</span> <b>New campaign</b></div>
+          <div class="top-right">
+            <div class="search">Search placements, publishers…</div>
+            <div class="bell"><svg viewBox="0 0 16 16"><path d="M8 2.5a4 4 0 0 1 4 4v3l1.2 2H2.8L4 9.5v-3a4 4 0 0 1 4-4z"/><path d="M6.8 13.5a1.3 1.3 0 0 0 2.4 0"/></svg><em></em></div>
+            <div class="avatar">MV</div>
+          </div>
+        </div>
+        <div class="page">
+          <div class="page-head">
+            <div>
+              <h1>New campaign</h1>
+              <p class="page-sub">Brief, budget and publishers. Nothing runs until you confirm.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div>
+              <div class="field">
+                <label>Campaign name</label>
+                <div class="input">Trial sign-ups — Winter</div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label>Goal</label>
+                  <div class="select">Trial sign-ups <svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></div>
+                </div>
+                <div class="field">
+                  <label>Pricing</label>
+                  <div class="select">Flat CPM — $18.00 <svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label>Total budget</label>
+                  <div class="input">$12,000</div>
+                  <p class="hint">Daily cap $300 · auto-pauses at 95%</p>
+                </div>
+                <div class="field">
+                  <label>Flight dates</label>
+                  <div class="input">Nov 4 – Dec 15 <svg viewBox="0 0 16 16" style="width:12px;height:12px;stroke:var(--ink-faint);fill:none;stroke-width:1.4"><rect x="2" y="3" width="12" height="11" rx="1"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg></div>
+                </div>
+              </div>
+              <div class="field">
+                <label>Publishers — 5 selected</label>
+                <div>
+                  <span class="tag-chip">Grid &amp; Ink <x>✕</x></span>
+                  <span class="tag-chip">Studio Notes <x>✕</x></span>
+                  <span class="tag-chip">Indie Stack <x>✕</x></span>
+                  <span class="tag-chip">Frame Rate <x>✕</x></span>
+                  <span class="tag-chip">The Quiet Web <x>✕</x></span>
+                  <span class="tag-chip" style="border-style:dashed">+ Add publisher</span>
+                </div>
+              </div>
+              <div class="field">
+                <label>Creatives — 2 attached</label>
+                <div class="file-row"><span class="f-ico">300×600</span> readymag-winter-sidebar.html <span class="f-size">Approved · 41 KB</span></div>
+                <div class="file-row"><span class="f-ico">728×90</span> readymag-winter-leaderboard.html <span class="f-size">In review · 38 KB</span></div>
+                <div class="dropzone" style="min-height:76px; margin-top:6px">Drop creative files here, or browse</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Summary</h3></div>
+              <div class="card-body">
+                <div class="summary-line"><span class="sl">Flight length</span><span class="sv">6 weeks</span></div>
+                <div class="summary-line"><span class="sl">Est. impressions</span><span class="sv">~660,000</span></div>
+                <div class="summary-line"><span class="sl">Publisher share</span><span class="sv">75% · $9,000</span></div>
+                <div class="summary-line"><span class="sl">Vitrine fee</span><span class="sv">25% · $3,000</span></div>
+                <div class="summary-line"><span class="sl">Est. sign-ups at 1.3% CTR</span><span class="sv">~430</span></div>
+                <div class="summary-line"><span class="sl">Est. cost / sign-up</span><span class="sv">$27.90</span></div>
+                <div style="display:flex; gap:8px; margin-top:16px">
+                  <button class="btn btn-dark" style="flex:1; justify-content:center">Create campaign</button>
+                  <button class="btn btn-ghost">Save draft</button>
+                </div>
+                <p class="hint" style="margin-top:10px">Publishers review your brief and creatives before their placements go live.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 · CREATIVES ============ -->
+  <section class="slide">
+    <div class="slide-tag"><span class="slide-num">04</span><span class="slide-name">Creatives</span></div>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="side-mark"><i></i>Vitrine</div>
+        <ul class="side-nav">
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Overview</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><path d="M3 3h10M3 8h10M3 13h6"/></svg>Campaigns</a></li>
+          <li><a class="on" href="#"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><circle cx="6" cy="7" r="1.4"/><path d="M3 12l3.5-3.5 2.5 2.5 2-2 2 2"/></svg>Creatives</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><circle cx="6" cy="6" r="2.5"/><path d="M2 13c0-2.2 1.8-4 4-4s4 1.8 4 4"/><circle cx="11.5" cy="5.5" r="2"/><path d="M11 9.5c1.9.2 3.2 1.7 3.2 3.5"/></svg>Publishers</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><path d="M2.5 13.5v-4M6.5 13.5v-8M10.5 13.5v-5.5M14.5 13.5v-9"/></svg>Reporting</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" rx="1"/><path d="M2 7h12"/></svg>Billing</a></li>
+        </ul>
+        <div class="side-foot"><i></i>5 publishers live</div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <div class="crumbs">Readymag <span class="sep">/</span> <b>Creatives</b></div>
+          <div class="top-right">
+            <div class="search">Search placements, publishers…</div>
+            <div class="bell"><svg viewBox="0 0 16 16"><path d="M8 2.5a4 4 0 0 1 4 4v3l1.2 2H2.8L4 9.5v-3a4 4 0 0 1 4-4z"/><path d="M6.8 13.5a1.3 1.3 0 0 0 2.4 0"/></svg><em></em></div>
+            <div class="avatar">MV</div>
+          </div>
+        </div>
+        <div class="page">
+          <div class="page-head">
+            <div>
+              <h1>Creatives</h1>
+              <p class="page-sub">Trial sign-ups — Winter · each publisher approves before serving</p>
+            </div>
+            <button class="btn btn-dark"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>Upload creative</button>
+          </div>
+          <div class="assets">
+            <div class="asset">
+              <div class="thumb a1">
+                <div class="ad-unit">
+                  <p class="au-k">Readymag</p>
+                  <p class="au-h">Design your site,<br>not your codebase</p>
+                  <span class="au-b dark">Start free trial</span>
+                </div>
+              </div>
+              <div class="asset-meta">
+                <div class="asset-row"><span class="asset-name">winter-sidebar.html</span><span class="chip ok"><i></i>Approved</span></div>
+                <div class="asset-sub">300×600 · 41 KB · CTR 1.6% · serving on 3 publishers</div>
+              </div>
+            </div>
+            <div class="asset">
+              <div class="thumb a2">
+                <div class="ad-unit mossy">
+                  <p class="au-k">Readymag</p>
+                  <p class="au-h">Your portfolio,<br>live in an hour</p>
+                  <span class="au-b" style="background:var(--white);color:var(--moss)">Start free trial</span>
+                </div>
+              </div>
+              <div class="asset-meta">
+                <div class="asset-row"><span class="asset-name">winter-leaderboard.html</span><span class="chip review"><i></i>In review</span></div>
+                <div class="asset-sub">728×90 · 38 KB · at Frame Rate, The Quiet Web</div>
+              </div>
+            </div>
+            <div class="asset">
+              <div class="thumb a3">
+                <div class="ad-unit">
+                  <p class="au-k">Readymag</p>
+                  <p class="au-h">Templates made<br>by designers</p>
+                  <span class="au-b moss">See templates</span>
+                </div>
+              </div>
+              <div class="asset-meta">
+                <div class="asset-row"><span class="asset-name">templates-300x250.html</span><span class="chip no"><i></i>Changes requested</span></div>
+                <div class="asset-sub">300×250 · Grid &amp; Ink asks: remove third-party badge</div>
+              </div>
+            </div>
+          </div>
+          <div class="dropzone" style="margin-top:12px">Drop HTML, GIF or image files — max 150 KB per unit · we test every creative on-device before it serves</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 · PUBLISHERS ============ -->
+  <section class="slide">
+    <div class="slide-tag"><span class="slide-num">05</span><span class="slide-name">Publishers</span></div>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="side-mark"><i></i>Vitrine</div>
+        <ul class="side-nav">
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Overview</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><path d="M3 3h10M3 8h10M3 13h6"/></svg>Campaigns</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><circle cx="6" cy="7" r="1.4"/><path d="M3 12l3.5-3.5 2.5 2.5 2-2 2 2"/></svg>Creatives</a></li>
+          <li><a class="on" href="#"><svg viewBox="0 0 16 16"><circle cx="6" cy="6" r="2.5"/><path d="M2 13c0-2.2 1.8-4 4-4s4 1.8 4 4"/><circle cx="11.5" cy="5.5" r="2"/><path d="M11 9.5c1.9.2 3.2 1.7 3.2 3.5"/></svg>Publishers</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><path d="M2.5 13.5v-4M6.5 13.5v-8M10.5 13.5v-5.5M14.5 13.5v-9"/></svg>Reporting</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" rx="1"/><path d="M2 7h12"/></svg>Billing</a></li>
+        </ul>
+        <div class="side-foot"><i></i>5 publishers live</div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <div class="crumbs">Readymag <span class="sep">/</span> <b>Publishers</b></div>
+          <div class="top-right">
+            <div class="search">Search placements, publishers…</div>
+            <div class="bell"><svg viewBox="0 0 16 16"><path d="M8 2.5a4 4 0 0 1 4 4v3l1.2 2H2.8L4 9.5v-3a4 4 0 0 1 4-4z"/><path d="M6.8 13.5a1.3 1.3 0 0 0 2.4 0"/></svg><em></em></div>
+            <div class="avatar">MV</div>
+          </div>
+        </div>
+        <div class="page">
+          <div class="page-head">
+            <div>
+              <h1>Publishers</h1>
+              <p class="page-sub">Curated network · you approve every publisher before their placements serve your ads</p>
+            </div>
+            <button class="btn btn-ghost"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>Browse network</button>
+          </div>
+          <div class="card">
+            <table>
+              <thead><tr><th>Publisher</th><th>Audience</th><th>Placements</th><th class="num">Monthly visits</th><th class="num">Rate</th><th>Status</th><th class="num">Serve</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div class="t-name">Grid &amp; Ink</div><div class="t-sub">Design studio journal · Berlin</div></td>
+                  <td>Designers, art directors</td><td>Sidebar 300×600 · index interstitial</td>
+                  <td class="num">210k</td><td class="num">$20 CPM</td>
+                  <td><span class="chip live"><i></i>Live</span></td>
+                  <td class="num"><span class="toggle on"></span></td>
+                </tr>
+                <tr>
+                  <td><div class="t-name">Studio Notes</div><div class="t-sub">Independent studio essays</div></td>
+                  <td>Studio owners, freelancers</td><td>Article sidebar · newsletter unit</td>
+                  <td class="num">145k</td><td class="num">$18 CPM</td>
+                  <td><span class="chip live"><i></i>Live</span></td>
+                  <td class="num"><span class="toggle on"></span></td>
+                </tr>
+                <tr>
+                  <td><div class="t-name">Indie Stack</div><div class="t-sub">Indie web tooling magazine</div></td>
+                  <td>Indie makers, developers</td><td>Leaderboard 728×90 · footer bar</td>
+                  <td class="num">320k</td><td class="num">$16 CPM</td>
+                  <td><span class="chip live"><i></i>Live</span></td>
+                  <td class="num"><span class="toggle on"></span></td>
+                </tr>
+                <tr>
+                  <td><div class="t-name">Frame Rate</div><div class="t-sub">Film &amp; motion culture</div></td>
+                  <td>Motion designers</td><td>Homepage takeover</td>
+                  <td class="num">890k</td><td class="num">$22 CPM</td>
+                  <td><span class="chip review"><i></i>Pending you</span></td>
+                  <td class="num"><span class="toggle"></span></td>
+                </tr>
+                <tr>
+                  <td><div class="t-name">The Quiet Web</div><div class="t-sub">Slow-web weekly letter</div></td>
+                  <td>Curators, editors</td><td>Newsletter unit</td>
+                  <td class="num">64k</td><td class="num">$14 CPM</td>
+                  <td><span class="chip review"><i></i>Pending you</span></td>
+                  <td class="num"><span class="toggle"></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint" style="margin-top:10px">75% of every dollar goes to the publisher. Toggles pause serving instantly — spend stops with them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 · REPORTING ============ -->
+  <section class="slide">
+    <div class="slide-tag"><span class="slide-num">06</span><span class="slide-name">Reporting</span></div>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="side-mark"><i></i>Vitrine</div>
+        <ul class="side-nav">
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Overview</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><path d="M3 3h10M3 8h10M3 13h6"/></svg>Campaigns</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><circle cx="6" cy="7" r="1.4"/><path d="M3 12l3.5-3.5 2.5 2.5 2-2 2 2"/></svg>Creatives</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><circle cx="6" cy="6" r="2.5"/><path d="M2 13c0-2.2 1.8-4 4-4s4 1.8 4 4"/><circle cx="11.5" cy="5.5" r="2"/><path d="M11 9.5c1.9.2 3.2 1.7 3.2 3.5"/></svg>Publishers</a></li>
+          <li><a class="on" href="#"><svg viewBox="0 0 16 16"><path d="M2.5 13.5v-4M6.5 13.5v-8M10.5 13.5v-5.5M14.5 13.5v-9"/></svg>Reporting</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" rx="1"/><path d="M2 7h12"/></svg>Billing</a></li>
+        </ul>
+        <div class="side-foot"><i></i>5 publishers live</div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <div class="crumbs">Readymag <span class="sep">/</span> <b>Reporting</b></div>
+          <div class="top-right">
+            <div class="search">Search placements, publishers…</div>
+            <div class="bell"><svg viewBox="0 0 16 16"><path d="M8 2.5a4 4 0 0 1 4 4v3l1.2 2H2.8L4 9.5v-3a4 4 0 0 1 4-4z"/><path d="M6.8 13.5a1.3 1.3 0 0 0 2.4 0"/></svg><em></em></div>
+            <div class="avatar">MV</div>
+          </div>
+        </div>
+        <div class="page">
+          <div class="page-head">
+            <div>
+              <h1>Reporting</h1>
+              <p class="page-sub">Trial sign-ups — Winter · Nov 4 – Dec 5 · verified counts, no bot-filtered padding</p>
+            </div>
+            <div style="display:flex; gap:8px">
+              <button class="btn btn-ghost">Export CSV <svg viewBox="0 0 16 16"><path d="M8 3v8M5 8.5L8 11.5 11 8.5M3 13.5h10"/></svg></button>
+              <button class="btn btn-ghost">Nov 4 – Dec 5 <svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
+            </div>
+          </div>
+          <div class="card">
+            <table>
+              <thead><tr><th>Placement</th><th>Publisher</th><th class="num">Impressions</th><th class="num">CTR</th><th class="num">Sign-ups</th><th class="num">Spend</th><th class="num">Cost / sign-up</th><th>Share</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="t-name">Sidebar 300×600</td><td>Grid &amp; Ink</td>
+                  <td class="num">214,300</td><td class="num">1.6%</td><td class="num">171</td><td class="num">$3,857</td><td class="num">$22.56</td>
+                  <td><span class="mini-bar"><i style="width:100%"></i></span></td>
+                </tr>
+                <tr>
+                  <td class="t-name">Article sidebar</td><td>Studio Notes</td>
+                  <td class="num">156,900</td><td class="num">1.4%</td><td class="num">118</td><td class="num">$2,824</td><td class="num">$23.93</td>
+                  <td><span class="mini-bar"><i style="width:69%"></i></span></td>
+                </tr>
+                <tr>
+                  <td class="t-name">Leaderboard 728×90</td><td>Indie Stack</td>
+                  <td class="num">182,400</td><td class="num">1.1%</td><td class="num">96</td><td class="num">$2,918</td><td class="num">$30.40</td>
+                  <td><span class="mini-bar"><i style="width:56%"></i></span></td>
+                </tr>
+                <tr>
+                  <td class="t-name">Footer bar</td><td>Indie Stack</td>
+                  <td class="num">58,880</td><td class="num">0.9%</td><td class="num">27</td><td class="num">$942</td><td class="num">$34.89</td>
+                  <td><span class="mini-bar"><i style="width:16%"></i></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid-2" style="margin-top:12px">
+            <div class="card">
+              <div class="card-head"><h3>Weekly sign-ups</h3><span class="more">4 weeks</span></div>
+              <div class="card-body">
+                <div class="bars" style="height:88px">
+                  <b style="height:48%"></b><b style="height:66%"></b><b style="height:81%"></b><b style="height:100%" class="hi"></b>
+                </div>
+                <div class="bars-x"><span>Nov 9</span><span>Nov 16</span><span>Nov 23</span><span>Nov 30</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Goal progress</h3><span class="more">Trial sign-ups</span></div>
+              <div class="card-body">
+                <p style="margin:0 0 4px; font-size:22px; font-weight:600; letter-spacing:-0.02em">412 <span style="font-size:12px; font-weight:400; color:var(--ink-faint)">of 600 target</span></p>
+                <div class="meter"><i style="width:69%"></i></div>
+                <p class="hint" style="margin:0">On pace to finish at ~540 by Dec 15. Best placement: Grid &amp; Ink sidebar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 · BILLING ============ -->
+  <section class="slide">
+    <div class="slide-tag"><span class="slide-num">07</span><span class="slide-name">Billing</span></div>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="side-mark"><i></i>Vitrine</div>
+        <ul class="side-nav">
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Overview</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><path d="M3 3h10M3 8h10M3 13h6"/></svg>Campaigns</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><circle cx="6" cy="7" r="1.4"/><path d="M3 12l3.5-3.5 2.5 2.5 2-2 2 2"/></svg>Creatives</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><circle cx="6" cy="6" r="2.5"/><path d="M2 13c0-2.2 1.8-4 4-4s4 1.8 4 4"/><circle cx="11.5" cy="5.5" r="2"/><path d="M11 9.5c1.9.2 3.2 1.7 3.2 3.5"/></svg>Publishers</a></li>
+          <li><a href="#"><svg viewBox="0 0 16 16"><path d="M2.5 13.5v-4M6.5 13.5v-8M10.5 13.5v-5.5M14.5 13.5v-9"/></svg>Reporting</a></li>
+          <li><a class="on" href="#"><svg viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" rx="1"/><path d="M2 7h12"/></svg>Billing</a></li>
+        </ul>
+        <div class="side-foot"><i></i>5 publishers live</div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <div class="crumbs">Readymag <span class="sep">/</span> <b>Billing</b></div>
+          <div class="top-right">
+            <div class="search">Search placements, publishers…</div>
+            <div class="bell"><svg viewBox="0 0 16 16"><path d="M8 2.5a4 4 0 0 1 4 4v3l1.2 2H2.8L4 9.5v-3a4 4 0 0 1 4-4z"/><path d="M6.8 13.5a1.3 1.3 0 0 0 2.4 0"/></svg><em></em></div>
+            <div class="avatar">MV</div>
+          </div>
+        </div>
+        <div class="page">
+          <div class="page-head">
+            <div>
+              <h1>Billing</h1>
+              <p class="page-sub">Trial sign-ups — Winter · you are charged only for verified impressions</p>
+            </div>
+            <button class="btn btn-ghost">Add budget</button>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><h3>Budget</h3><span class="more">6-week flight</span></div>
+              <div class="card-body">
+                <p style="margin:0; font-size:22px; font-weight:600; letter-spacing:-0.02em">$8,214 <span style="font-size:12px; font-weight:400; color:var(--ink-faint)">spent of $12,000</span></p>
+                <div class="meter"><i style="width:68%"></i></div>
+                <div class="summary-line"><span class="sl">Verified impressions billed</span><span class="sv">456,333</span></div>
+                <div class="summary-line"><span class="sl">Publisher payouts (75%)</span><span class="sv">$6,160</span></div>
+                <div class="summary-line"><span class="sl">Vitrine fee (25%)</span><span class="sv">$2,054</span></div>
+                <div class="summary-line"><span class="sl">Unbilled fraud-blocked impressions</span><span class="sv">12,408 · $0</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Payment method</h3></div>
+              <div class="card-body">
+                <div class="file-row"><span class="f-ico" style="background:var(--paper);color:var(--ink)">VISA</span> Visa ···· 4412 <span class="chip ok" style="margin-left:auto"><i></i>Primary</span></div>
+                <div class="file-row"><span class="f-ico" style="background:var(--paper);color:var(--ink)">MC</span> Mastercard ···· 8830</div>
+                <p class="hint" style="margin-top:10px">Charged weekly in arrears. Disputes within 14 days per invoice.</p>
+                <button class="btn btn-ghost" style="margin-top:6px">Update card</button>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:12px">
+            <div class="card-head"><h3>Invoices</h3><span class="more">This flight</span></div>
+            <table>
+              <thead><tr><th>Invoice</th><th>Period</th><th class="num">Impressions</th><th class="num">Amount</th><th>Status</th><th class="num"></th></tr></thead>
+              <tbody>
+                <tr><td class="t-name">INV-2026-0417</td><td>Nov 23 – Nov 29</td><td class="num">131,204</td><td class="num">$2,361</td><td><span class="chip live"><i></i>Paid</span></td><td class="num"><button class="btn btn-ghost btn-mini">PDF</button></td></tr>
+                <tr><td class="t-name">INV-2026-0402</td><td>Nov 16 – Nov 22</td><td class="num">142,881</td><td class="num">$2,572</td><td><span class="chip live"><i></i>Paid</span></td><td class="num"><button class="btn btn-ghost btn-mini">PDF</button></td></tr>
+                <tr><td class="t-name">INV-2026-0419</td><td>Nov 30 – Dec 6</td><td class="num">182,248</td><td class="num">$3,281</td><td><span class="chip review"><i></i>Due Dec 10</span></td><td class="num"><button class="btn btn-ghost btn-mini">PDF</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot-note">Vitrine — client app demo · Readymag account · fictional data</p>
+</div>
+</body>
+</html>
