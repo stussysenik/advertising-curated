@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitrine — Demo campaign: Readymag</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F5F2;
+      --paper-warm: #F2F0EC;
+      --ink: #1C1E1B;
+      --ink-muted: #5F625D;
+      --ink-faint: #7A7D78;
+      --line: #D8D9D5;
+      --line-light: #E4E5E1;
+      --moss: #2F5C4A;
+      --moss-soft: #E7EEEA;
+      --moss-pale: #F0F5F2;
+      --white: #FDFCFB;
+      --danger: #8A4A3A;
+      --radius: 3px;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 64px;
+      --space-9: 96px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-5); }
+    .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+    /* Nav */
+    .site-nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(246,245,242,0.92);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 56px; gap: var(--space-5); }
+    .wordmark { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+    .wordmark-dot { width: 7px; height: 7px; background: var(--moss); border-radius: 50%; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: var(--space-5); list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--ink-muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: var(--radius);
+      font-size: 13px; font-weight: 500;
+      border: 1px solid transparent; transition: background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--ink); color: var(--paper); }
+    .btn-primary:hover { background: #333633; }
+    .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
+    .btn-ghost:hover { border-color: #BFC0BC; background: var(--white); }
+    .btn-small { padding: 7px 12px; font-size: 12px; }
+
+    /* Hero */
+    .hero { padding: var(--space-9) 0 var(--space-8); border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-8); align-items: end; }
+    .eyebrow {
+      font-size: 12px; font-weight: 500; color: var(--ink-muted);
+      letter-spacing: 0.01em; margin: 0 0 var(--space-5);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .eyebrow::before { content: ''; width: 18px; height: 1px; background: var(--ink-muted); }
+    h1 {
+      font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -0.035em;
+      font-weight: 500; margin: 0 0 var(--space-6); max-width: 760px;
+    }
+    .hero-lead { font-size: 17px; line-height: 1.7; color: var(--ink-muted); max-width: 560px; margin: 0 0 var(--space-6); }
+    .hero-actions { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+    .stat-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .stat-list li {
+      display: flex; justify-content: space-between; gap: var(--space-4);
+      padding: 14px 0; border-bottom: 1px solid var(--line-light); font-size: 13px;
+    }
+    .stat-list .label { color: var(--ink-muted); }
+    .stat-list .value { color: var(--ink); font-weight: 500; text-align: right; }
+
+    /* Sections */
+    .section { padding: var(--space-8) 0; border-bottom: 1px solid var(--line); }
+    .section-header {
+      display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+      gap: var(--space-7); margin-bottom: var(--space-7); align-items: start;
+    }
+    .section-index { font-size: 12px; color: var(--ink-muted); margin: 0 0 var(--space-3); font-variant-numeric: tabular-nums; }
+    h2 { font-size: clamp(28px, 3.5vw, 40px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 500; margin: 0; }
+    .section-desc { font-size: 16px; line-height: 1.75; color: var(--ink-muted); max-width: 640px; margin: 0; padding-top: 6px; }
+
+    /* Brief cards */
+    .brief-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--line); }
+    .brief-col { padding: var(--space-6) var(--space-6) var(--space-5) 0; margin-right: var(--space-6); border-right: 1px solid var(--line-light); }
+    .brief-col:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+    .brief-col:not(:first-child) { padding-left: var(--space-6); }
+    .brief-label { font-size: 13px; font-weight: 500; margin: 0 0 var(--space-3); }
+    .brief-col p { font-size: 14px; line-height: 1.75; color: var(--ink-muted); margin: 0 0 var(--space-3); max-width: 300px; }
+    .brief-col p:last-child { margin-bottom: 0; }
+    .brief-num { font-size: 12px; color: var(--ink-faint); display: block; margin-bottom: var(--space-5); font-variant-numeric: tabular-nums; }
+
+    /* Publisher page mock */
+    .pub-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-6); }
+    .pub-card { display: flex; flex-direction: column; }
+    .browser {
+      border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
+      background: var(--white); box-shadow: 0 1px 2px rgba(28,30,27,0.04);
+      flex-shrink: 0;
+    }
+    .browser-bar {
+      display: flex; align-items: center; gap: 6px; padding: 8px 12px;
+      border-bottom: 1px solid var(--line-light); background: #FBFAF8;
+    }
+    .browser-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+    .browser-url {
+      margin-left: 8px; font-size: 10px; color: var(--ink-faint);
+      background: var(--paper); border: 1px solid var(--line-light); border-radius: 2px;
+      padding: 2px 8px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .pub-page { padding: var(--space-4); min-height: 300px; }
+    .pub-kicker { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 6px; }
+    .pub-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 8px; line-height: 1.25; }
+    .pub-text { height: 5px; background: #E8E8E4; border-radius: 2px; margin: 0 0 6px; }
+    .pub-text.w80 { width: 80%; } .pub-text.w95 { width: 95%; } .pub-text.w60 { width: 60%; } .pub-text.w70 { width: 70%; }
+
+    /* Ad unit inside publisher page */
+    .ad-unit {
+      margin: var(--space-4) 0; border: 1px solid var(--line-light); border-radius: 3px;
+      background: var(--white); overflow: hidden; position: relative;
+    }
+    .ad-label {
+      position: absolute; top: 6px; right: 6px; font-size: 8px; color: var(--ink-faint);
+      border: 1px solid var(--line-light); border-radius: 2px; padding: 1px 5px; background: var(--paper);
+    }
+    /* Readymag creative — native card */
+    .rm-card { display: flex; gap: 12px; padding: 12px; align-items: center; }
+    .rm-thumb {
+      width: 72px; height: 56px; border-radius: 2px; flex-shrink: 0;
+      background: linear-gradient(135deg, #1C1E1B 0%, #2F5C4A 100%);
+      position: relative; overflow: hidden;
+    }
+    .rm-thumb::after {
+      content: ''; position: absolute; left: 8px; right: 20px; top: 12px; height: 4px;
+      background: rgba(253,252,251,0.85); border-radius: 1px;
+      box-shadow: 0 10px 0 rgba(253,252,251,0.55), 0 20px 0 rgba(253,252,251,0.35);
+    }
+    .rm-copy { min-width: 0; }
+    .rm-name { font-size: 12px; font-weight: 600; margin: 0 0 2px; display: flex; align-items: center; gap: 5px; }
+    .rm-name .wordmark-dot { width: 5px; height: 5px; }
+    .rm-line { font-size: 10px; color: var(--ink-muted); margin: 0 0 6px; line-height: 1.4; }
+    .rm-cta {
+      font-size: 9px; font-weight: 600; color: var(--paper); background: var(--ink);
+      padding: 3px 8px; border-radius: 2px; display: inline-block;
+    }
+    /* Readymag creative — sidebar */
+    .rm-side { padding: 12px; text-align: left; }
+    .rm-side .rm-name { font-size: 11px; }
+    .rm-side-preview {
+      height: 54px; border-radius: 2px; margin: 8px 0;
+      background: var(--paper-warm); border: 1px solid var(--line-light);
+      position: relative; overflow: hidden;
+    }
+    .rm-side-preview::before {
+      content: ''; position: absolute; left: 10px; top: 10px; width: 34px; height: 26px;
+      background: #DCE5E0; border-radius: 2px;
+    }
+    .rm-side-preview::after {
+      content: ''; position: absolute; right: 10px; top: 12px; width: 30px; height: 22px;
+      background: #2F5C4A; border-radius: 2px; opacity: 0.85;
+    }
+
+    .pub-meta { padding-top: var(--space-4); }
+    .pub-meta-name { font-size: 14px; font-weight: 500; margin: 0 0 2px; }
+    .pub-meta-desc { font-size: 12px; color: var(--ink-muted); margin: 0 0 var(--space-3); line-height: 1.6; }
+    .pub-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      font-size: 11px; padding: 3px 8px; border-radius: 2px;
+      background: #EFEFED; color: var(--ink-muted); font-weight: 500;
+    }
+    .tag-moss { background: var(--moss-soft); color: var(--moss); }
+
+    /* Before / after */
+    .ba-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--space-6); }
+    .ba-panel { border: 1px solid var(--line); border-radius: 4px; background: var(--white); overflow: hidden; }
+    .ba-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px var(--space-4); border-bottom: 1px solid var(--line);
+      font-size: 12px; font-weight: 500; background: #FBFAF8;
+    }
+    .ba-head .pill { font-weight: 500; }
+    .ba-body { padding: var(--space-4); }
+    .ba-note { font-size: 12px; color: var(--ink-muted); line-height: 1.7; margin: var(--space-3) 0 0; }
+    /* Exchange spam ad (before) */
+    .spam-ad {
+      border: 1px solid var(--line-light); border-radius: 2px; padding: 10px;
+      background: #F4F4F1; display: flex; flex-direction: column; gap: 8px;
+    }
+    .spam-stack { display: flex; flex-direction: column; gap: 5px; }
+    .spam-banner {
+      height: 30px; border-radius: 2px; display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .spam-banner.b1 { background: #E4572E; color: #fff; }
+    .spam-banner.b2 { background: #6B4BC3; color: #fff; }
+    .spam-banner.b3 { background: #F2C230; color: #5A4A10; }
+
+    /* App frame / dashboard */
+    .app-frame { border: 1px solid var(--line); border-radius: 4px; background: var(--white); overflow: hidden; box-shadow: 0 1px 2px rgba(28,30,27,0.04); }
+    .app-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 var(--space-4); min-height: 44px; border-bottom: 1px solid var(--line);
+      background: #FBFAF8; gap: var(--space-4);
+    }
+    .app-topbar-left { display: flex; align-items: center; gap: var(--space-4); font-size: 12px; }
+    .app-name { font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+    .app-name .wordmark-dot { width: 6px; height: 6px; }
+    .app-crumb { color: var(--ink-muted); }
+    .app-topbar-right { display: flex; align-items: center; gap: var(--space-3); font-size: 12px; color: var(--ink-muted); }
+    .pill { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 2px; font-size: 11px; font-weight: 500; }
+    .pill-green { background: var(--moss-soft); color: var(--moss); }
+    .pill-gray { background: #EFEFED; color: var(--ink-muted); }
+    .pill-amber { background: #F5F0E6; color: #7A6648; }
+
+    .dash { display: grid; grid-template-columns: 200px minmax(0, 1fr) 260px; min-height: 480px; }
+    .dash-side { border-right: 1px solid var(--line); padding: var(--space-4) 0; background: #FBFAF8; }
+    .dash-side-group { padding: 0 var(--space-3); margin-bottom: var(--space-4); }
+    .dash-side-label { font-size: 11px; color: var(--ink-faint); padding: 6px var(--space-2); margin: 0; font-weight: 500; }
+    .dash-nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px var(--space-2); font-size: 12px; color: var(--ink-muted);
+      border-radius: 3px; cursor: pointer;
+    }
+    .dash-nav-item:hover { background: #F2F1EE; color: var(--ink); }
+    .dash-nav-item.active { background: #EFEEEA; color: var(--ink); font-weight: 500; }
+    .dash-nav-count { font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+
+    .dash-main { padding: var(--space-5); min-width: 0; }
+    .dash-main-header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4);
+      margin-bottom: var(--space-5); padding-bottom: var(--space-4); border-bottom: 1px solid var(--line-light);
+    }
+    .dash-title { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+    .dash-sub { font-size: 12px; color: var(--ink-muted); margin: 0; }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-3); margin-bottom: var(--space-5); }
+    .kpi { border: 1px solid var(--line-light); border-radius: 3px; padding: var(--space-3) var(--space-4); background: var(--white); }
+    .kpi-label { font-size: 11px; color: var(--ink-muted); margin: 0 0 6px; }
+    .kpi-value { font-size: 20px; font-weight: 600; margin: 0 0 2px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .kpi-delta { font-size: 11px; color: var(--moss); margin: 0; }
+    .kpi-delta.neutral { color: var(--ink-faint); }
+
+    table.placements { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .placements th {
+      text-align: left; font-size: 11px; color: var(--ink-faint); font-weight: 500;
+      padding: 8px var(--space-3); border-bottom: 1px solid var(--line);
+    }
+    .placements td { padding: 10px var(--space-3); border-bottom: 1px solid var(--line-light); vertical-align: middle; }
+    .placements tr:last-child td { border-bottom: 0; }
+    .placements .num { font-variant-numeric: tabular-nums; text-align: right; }
+    .placements th.num { text-align: right; }
+    .place-name { font-weight: 500; }
+    .place-format { font-size: 11px; color: var(--ink-faint); margin-top: 1px; }
+    .bar-track { height: 4px; background: #EFEFED; border-radius: 2px; width: 90px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--moss); border-radius: 2px; }
+
+    .dash-right { border-left: 1px solid var(--line); padding: var(--space-4); background: #FBFAF8; }
+    .dash-right h4 { font-size: 12px; font-weight: 600; margin: 0 0 var(--space-3); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
+    .queue-item { padding: 10px 0; border-bottom: 1px solid var(--line-light); }
+    .queue-item:last-child { border-bottom: 0; }
+    .queue-name { font-size: 12px; font-weight: 500; margin: 0 0 2px; display: flex; justify-content: space-between; gap: 8px; }
+    .queue-desc { font-size: 11px; color: var(--ink-muted); margin: 0 0 8px; line-height: 1.5; }
+    .queue-actions { display: flex; gap: 6px; }
+    .mini-btn {
+      font-size: 11px; padding: 4px 10px; border-radius: 2px; font-weight: 500;
+      border: 1px solid var(--line); background: var(--white); color: var(--ink-muted);
+    }
+    .mini-btn.approve { background: var(--moss); border-color: var(--moss); color: #F4F7F5; }
+    .mini-btn:hover { border-color: #BFC0BC; }
+    .dash-right-note { font-size: 11px; color: var(--ink-faint); line-height: 1.6; margin: var(--space-4) 0 0; padding-top: var(--space-3); border-top: 1px solid var(--line-light); }
+
+    /* Standard checklist */
+    .standard-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--space-8); align-items: start; }
+    .standard-list { list-style: none; margin: 0; padding: 0; }
+    .standard-list li {
+      padding: 14px 0; border-bottom: 1px solid var(--line-light); font-size: 14px;
+      display: flex; gap: 14px; align-items: baseline;
+    }
+    .standard-list li:first-child { border-top: 1px solid var(--line); }
+    .check { color: var(--moss); font-size: 13px; flex-shrink: 0; }
+    .standard-note { font-size: 14px; line-height: 1.8; color: var(--ink-muted); max-width: 420px; margin: 0 0 var(--space-5); }
+
+    /* CTA */
+    .cta { padding: var(--space-9) 0; text-align: center; border-bottom: 1px solid var(--line); }
+    .cta h2 { margin-bottom: var(--space-4); }
+    .cta p { color: var(--ink-muted); max-width: 480px; margin: 0 auto var(--space-6); }
+
+    footer.site-footer { padding: var(--space-6) 0; font-size: 12px; color: var(--ink-faint); }
+    footer .wrap { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+
+    .demo-note {
+      background: #F5F0E6; color: #7A6648; font-size: 12px; font-weight: 500;
+      padding: 8px var(--space-5); text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .section-header, .ba-grid, .standard-grid { grid-template-columns: 1fr; }
+      .pub-grid, .brief-grid { grid-template-columns: 1fr; }
+      .brief-col { border-right: 0; margin-right: 0; padding-left: 0 !important; border-bottom: 1px solid var(--line-light); }
+      .dash { grid-template-columns: 1fr; }
+      .dash-side, .dash-right { display: none; }
+      .kpi-row { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="demo-note">Demo mockup · fictional campaign data · Readymag shown as example advertiser</div>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <div class="wordmark"><span class="wordmark-dot"></span> Vitrine</div>
+    <ul class="nav-links">
+      <li><a href="#brief">Campaign</a></li>
+      <li><a href="#placements">Placements</a></li>
+      <li><a href="#before-after">Before / after</a></li>
+      <li><a href="#dashboard">Advertiser view</a></li>
+      <li><a href="#standard">Standard</a></li>
+    </ul>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-ghost btn-small">Publisher</button>
+      <button class="btn btn-primary btn-small">Run a campaign</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Demo campaign · December 2026</p>
+        <h1>Readymag, placed where designers actually read.</h1>
+        <p class="hero-lead">
+          One advertiser. Five hand-picked publishers. Zero tracking.
+          This page shows what a Readymag campaign looks like end to end —
+          the brief, the live placements, and the dashboard the client sees.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary">See the placements ↓</button>
+          <button class="btn btn-ghost">Open advertiser view</button>
+        </div>
+      </div>
+      <aside class="hero-aside">
+        <ul class="stat-list">
+          <li><span class="label">Advertiser</span><span class="value">Readymag</span></li>
+          <li><span class="label">Goal</span><span class="value">Trial sign-ups</span></li>
+          <li><span class="label">Budget</span><span class="value">$12,000 / 6 weeks</span></li>
+          <li><span class="label">Publishers</span><span class="value">5 approved</span></li>
+          <li><span class="label">Tracking</span><span class="value">None — no cookies</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="brief">
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <p class="section-index">01 — Campaign brief</p>
+        <h2>What Readymag asked for.</h2>
+      </div>
+      <p class="section-desc">
+        A short brief, not a targeting spec. Vitrine has no user data to sell,
+        so the advertiser describes intent in words — and each publisher
+        decides whether the campaign belongs on their pages.
+      </p>
+    </div>
+    <div class="brief-grid">
+      <div class="brief-col">
+        <span class="brief-num">A</span>
+        <p class="brief-label">The goal</p>
+        <p>Drive 14-day free trial sign-ups for Readymag, the visual website builder for designers and studios.</p>
+        <p>Offer: “Build a portfolio site without writing code. Start free.”</p>
+      </div>
+      <div class="brief-col">
+        <span class="brief-num">B</span>
+        <p class="brief-label">The audience, in words</p>
+        <p>Designers, independent studios and founder-builders who read typography blogs, portfolio teardowns and indie-maker newsletters.</p>
+        <p>Read on desktop and tablet, evenings and weekends.</p>
+      </div>
+      <div class="brief-col">
+        <span class="brief-num">C</span>
+        <p class="brief-label">The budget</p>
+        <p>$12,000 over 6 weeks at a flat $18 CPM. Publishers keep 75% of every impression delivered.</p>
+        <p>No bidding, no auctions. Fixed price, fixed standard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="placements">
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <p class="section-index">02 — Placements</p>
+        <h2>Five publishers.<br>Each page a fit.</h2>
+      </div>
+      <p class="section-desc">
+        The same Readymag creative system adapts to each publisher’s context —
+        a native card mid-article, a sidebar unit beside a tutorial, a quiet
+        footer bar. One format per context, no clutter.
+      </p>
+    </div>
+    <div class="pub-grid">
+
+      <article class="pub-card">
+        <div class="browser">
+          <div class="browser-bar">
+            <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+            <span class="browser-url">gridandink.com/typography-portfolio</span>
+          </div>
+          <div class="pub-page">
+            <p class="pub-kicker">Grid &amp; Ink · Typography</p>
+            <p class="pub-title">Why good portfolios fail on the first scroll</p>
+            <div class="pub-text w95"></div>
+            <div class="pub-text w80"></div>
+            <div class="pub-text w70"></div>
+            <div class="ad-unit">
+              <span class="ad-label">Ad</span>
+              <div class="rm-card">
+                <div class="rm-thumb"></div>
+                <div class="rm-copy">
+                  <p class="rm-name"><span class="wordmark-dot"></span> Readymag</p>
+                  <p class="rm-line">Your portfolio, live this weekend.<br>No code, no dev time.</p>
+                  <span class="rm-cta">Start free</span>
+                </div>
+              </div>
+            </div>
+            <div class="pub-text w95"></div>
+            <div class="pub-text w60"></div>
+          </div>
+        </div>
+        <div class="pub-meta">
+          <p class="pub-meta-name">Grid &amp; Ink</p>
+          <p class="pub-meta-desc">Typography and design-craft essays. 40k monthly readers, 70% designers.</p>
+          <div class="pub-tags">
+            <span class="tag tag-moss">In-article native</span>
+            <span class="tag">Approved by editor</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub-card">
+        <div class="browser">
+          <div class="browser-bar">
+            <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+            <span class="browser-url">studionotes.io/css-grid-guide</span>
+          </div>
+          <div class="pub-page">
+            <p class="pub-kicker">Studio Notes · Tutorial</p>
+            <p class="pub-title">A practical CSS grid guide for people in a hurry</p>
+            <div class="pub-text w80"></div>
+            <div class="ad-unit">
+              <span class="ad-label">Ad</span>
+              <div class="rm-side">
+                <p class="rm-name"><span class="wordmark-dot"></span> Readymag</p>
+                <div class="rm-side-preview"></div>
+                <p class="rm-line">Skip the boilerplate. Ship the site.</p>
+                <span class="rm-cta">Start free</span>
+              </div>
+            </div>
+            <div class="pub-text w95"></div>
+            <div class="pub-text w70"></div>
+            <div class="pub-text w60"></div>
+          </div>
+        </div>
+        <div class="pub-meta">
+          <p class="pub-meta-name">Studio Notes</p>
+          <p class="pub-meta-desc">Front-end tutorials for working designers. Newsletter of 22k builders.</p>
+          <div class="pub-tags">
+            <span class="tag tag-moss">Sidebar unit</span>
+            <span class="tag">Approved by editor</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub-card">
+        <div class="browser">
+          <div class="browser-bar">
+            <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+            <span class="browser-url">indiestack.dev/issue-142</span>
+          </div>
+          <div class="pub-page">
+            <p class="pub-kicker">Indie Stack · Newsletter</p>
+            <p class="pub-title">Issue 142 — shipping small, charging more</p>
+            <div class="pub-text w95"></div>
+            <div class="pub-text w80"></div>
+            <div class="pub-text w70"></div>
+            <div class="ad-unit">
+              <span class="ad-label">Ad</span>
+              <div class="rm-card">
+                <div class="rm-thumb" style="background:linear-gradient(135deg,#2F5C4A 0%,#1C1E1B 100%);"></div>
+                <div class="rm-copy">
+                  <p class="rm-name"><span class="wordmark-dot"></span> Readymag</p>
+                  <p class="rm-line">Your next client site, minus the setup week.</p>
+                  <span class="rm-cta">Start free</span>
+                </div>
+              </div>
+            </div>
+            <div class="pub-text w80"></div>
+          </div>
+        </div>
+        <div class="pub-meta">
+          <p class="pub-meta-name">Indie Stack</p>
+          <p class="pub-meta-desc">Weekly letter on solo products and freelance practice. 15k subscribers.</p>
+          <div class="pub-tags">
+            <span class="tag tag-moss">Newsletter block</span>
+            <span class="tag">Approved by editor</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="before-after">
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <p class="section-index">03 — Before / after</p>
+        <h2>The same page.<br>A different standard.</h2>
+      </div>
+      <p class="section-desc">
+        Left: what an open exchange serves into the same slot — three
+        competing banners, one of them for a product unrelated to the article.
+        Right: what Vitrine serves — one ad, matched to the reader, approved
+        by the publisher.
+      </p>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-panel">
+        <div class="ba-head">
+          <span>Open exchange slot</span>
+          <span class="pill pill-gray">3 ads, 1 slot</span>
+        </div>
+        <div class="ba-body">
+          <div class="spam-ad">
+            <div class="spam-stack">
+              <div class="spam-banner b1">Crypto tips 2026 — join now</div>
+              <div class="spam-banner b2">Download our free ebook</div>
+              <div class="spam-banner b3">You won’t believe this price</div>
+            </div>
+            <div class="pub-text w95"></div>
+            <div class="pub-text w80"></div>
+          </div>
+          <p class="ba-note">
+            Auction-served, unmoderated, tracked across sites. The reader
+            learned nothing and the publisher earned $0.41 CPM.
+          </p>
+        </div>
+      </div>
+      <div class="ba-panel">
+        <div class="ba-head">
+          <span>Vitrine slot</span>
+          <span class="pill pill-green">1 ad, approved</span>
+        </div>
+        <div class="ba-body">
+          <div class="ad-unit" style="margin:0 0 12px;">
+            <span class="ad-label">Ad</span>
+            <div class="rm-card">
+              <div class="rm-thumb"></div>
+              <div class="rm-copy">
+                <p class="rm-name"><span class="wordmark-dot"></span> Readymag</p>
+                <p class="rm-line">Your portfolio, live this weekend.<br>No code, no dev time.</p>
+                <span class="rm-cta">Start free</span>
+              </div>
+            </div>
+          </div>
+          <div class="pub-text w95"></div>
+          <div class="pub-text w80"></div>
+          <p class="ba-note">
+            One ad, context-matched, publisher-approved, no tracking.
+            The publisher earns $13.50 CPM net and keeps the page clean.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="dashboard">
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <p class="section-index">04 — Advertiser view</p>
+        <h2>What Readymag sees.</h2>
+      </div>
+      <p class="section-desc">
+        One dashboard per campaign. Delivery, spend and CTR per placement —
+        plus the publisher approval queue, so the advertiser knows exactly
+        which pages are carrying the creative and which are pending.
+      </p>
+    </div>
+    <div class="app-frame">
+      <div class="app-topbar">
+        <div class="app-topbar-left">
+          <span class="app-name"><span class="wordmark-dot"></span> Vitrine</span>
+          <span class="app-crumb">Advertisers / Readymag / Campaign #142</span>
+        </div>
+        <div class="app-topbar-right">
+          <span class="pill pill-green">Live</span>
+          <span>Week 3 of 6</span>
+        </div>
+      </div>
+      <div class="dash">
+        <aside class="dash-side">
+          <div class="dash-side-group">
+            <p class="dash-side-label">Campaign</p>
+            <div class="dash-nav-item active">Overview</div>
+            <div class="dash-nav-item">Placements <span class="dash-nav-count">5</span></div>
+            <div class="dash-nav-item">Creatives <span class="dash-nav-count">3</span></div>
+            <div class="dash-nav-item">Billing</div>
+          </div>
+          <div class="dash-side-group">
+            <p class="dash-side-label">Account</p>
+            <div class="dash-nav-item">Publishers</div>
+            <div class="dash-nav-item">Invoices</div>
+            <div class="dash-nav-item">Settings</div>
+          </div>
+        </aside>
+        <div class="dash-main">
+          <div class="dash-main-header">
+            <div>
+              <p class="dash-title">Readymag — trial sign-ups</p>
+              <p class="dash-sub">Dec 1 – Jan 12 · $18 CPM flat · 75% to publishers</p>
+            </div>
+            <button class="btn btn-ghost btn-small">Export CSV</button>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi">
+              <p class="kpi-label">Impressions</p>
+              <p class="kpi-value">284,120</p>
+              <p class="kpi-delta">+12% vs week 2</p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-label">Clicks</p>
+              <p class="kpi-value">6,204</p>
+              <p class="kpi-delta">+9% vs week 2</p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-label">CTR</p>
+              <p class="kpi-value">2.18%</p>
+              <p class="kpi-delta">network avg 0.9%</p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-label">Spend</p>
+              <p class="kpi-value">$5,114</p>
+              <p class="kpi-delta neutral">of $12,000 · 43%</p>
+            </div>
+          </div>
+          <table class="placements">
+            <thead>
+              <tr>
+                <th>Placement</th>
+                <th>Format</th>
+                <th>Status</th>
+                <th class="num">Impr.</th>
+                <th class="num">CTR</th>
+                <th class="num">Delivery</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="place-name">Grid &amp; Ink</div><div class="place-format">typography-portfolio</div></td>
+                <td>In-article native</td>
+                <td><span class="pill pill-green">Live</span></td>
+                <td class="num">96,410</td>
+                <td class="num">2.6%</td>
+                <td class="num"><div class="bar-track"><div class="bar-fill" style="width:82%;"></div></div></td>
+              </tr>
+              <tr>
+                <td><div class="place-name">Studio Notes</div><div class="place-format">css-grid-guide</div></td>
+                <td>Sidebar unit</td>
+                <td><span class="pill pill-green">Live</span></td>
+                <td class="num">71,205</td>
+                <td class="num">2.3%</td>
+                <td class="num"><div class="bar-track"><div class="bar-fill" style="width:64%;"></div></div></td>
+              </tr>
+              <tr>
+                <td><div class="place-name">Indie Stack</div><div class="place-format">issue-142 newsletter</div></td>
+                <td>Newsletter block</td>
+                <td><span class="pill pill-green">Live</span></td>
+                <td class="num">58,870</td>
+                <td class="num">2.0%</td>
+                <td class="num"><div class="bar-track"><div class="bar-fill" style="width:51%;"></div></div></td>
+              </tr>
+              <tr>
+                <td><div class="place-name">Frame Rate</div><div class="place-format">design-systems-die</div></td>
+                <td>Footer bar</td>
+                <td><span class="pill pill-amber">Pending</span></td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num"><div class="bar-track"><div class="bar-fill" style="width:0%;"></div></div></td>
+              </tr>
+              <tr>
+                <td><div class="place-name">The Quiet Web</div><div class="place-format">slow-web-essay</div></td>
+                <td>In-article native</td>
+                <td><span class="pill pill-amber">Pending</span></td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num"><div class="bar-track"><div class="bar-fill" style="width:0%;"></div></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="dash-right">
+          <h4>Publisher approvals</h4>
+          <div class="queue-item">
+            <p class="queue-name">Frame Rate <span class="pill pill-amber">Pending</span></p>
+            <p class="queue-desc">Footer bar requested for “design systems die slow”. Awaiting editor approval.</p>
+            <div class="queue-actions">
+              <button class="mini-btn">View creative</button>
+              <button class="mini-btn">Nudge</button>
+            </div>
+          </div>
+          <div class="queue-item">
+            <p class="queue-name">The Quiet Web <span class="pill pill-amber">Pending</span></p>
+            <p class="queue-desc">In-article native requested for “in defence of slow websites”. Awaiting editor approval.</p>
+            <div class="queue-actions">
+              <button class="mini-btn">View creative</button>
+              <button class="mini-btn">Nudge</button>
+            </div>
+          </div>
+          <p class="dash-right-note">
+            Nothing runs without a publisher yes. Advertisers can nudge,
+            never override.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="standard">
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <p class="section-index">05 — The standard</p>
+        <h2>Why this ad is allowed.</h2>
+      </div>
+      <p class="section-desc">
+        Every Readymag placement on every publisher passed the same four gates.
+        This is the product: not an exchange, but a standard.
+      </p>
+    </div>
+    <div class="standard-grid">
+      <ul class="standard-list">
+        <li><span class="check">✓</span> Context-matched — a website builder beside writing about portfolios, not beside a crypto thread</li>
+        <li><span class="check">✓</span> Publisher-approved — an editor said yes to this creative on this page</li>
+        <li><span class="check">✓</span> One format per context — native where native belongs, no banner walls</li>
+        <li><span class="check">✓</span> No tracking — no cookies, no cross-site profiles, aggregate counts only</li>
+      </ul>
+      <div>
+        <p class="standard-note">
+          Readymag pays a flat $18 CPM. The publisher keeps 75%. Vitrine takes
+          25% for curation, matching and the standard itself. No auctions, no
+          data brokerage, no surprises on either side of the page.
+        </p>
+        <button class="btn btn-primary">Run a campaign like this</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Make ads belong.</h2>
+    <p>Vitrine is a curated ad network for digital products. Advertisers describe intent; publishers approve everything; readers see ads that fit.</p>
+    <button class="btn btn-primary">Apply as advertiser</button>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Vitrine — demo mockup, December 2026</span>
+    <span>Fictional campaign data. Readymag shown as example advertiser.</span>
+  </div>
+</footer>
+
+</body>
+</html>
