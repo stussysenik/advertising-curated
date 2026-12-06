@@ -60,3 +60,9 @@ Status: draft (research snapshot, not investment advice)
 - "Freebuff model" interpreted as freemium (needs owner confirmation).
 - Revenue-share/take-rate ranges are mock assumptions (70–85% / 15–30%), not validated.
 - No legal/privacy/compliance review included.
+
+## Pursue score (2026-12-06)
+- Score: 7/10 — pursue as a bootstrappable niche business, not a venture moonshot.
+- Why: contextual curation demand is real (Carbon/EthicalAds prove buyers exist); two-sided cold start and manual curation cap speed; plumbing is copyable, trust/register data is the moat.
+- Next proof (moves to 9/10): concierge pilot — 10 real publishers + 1 paying advertiser with repeat spend, before more product work.
+- Stop signal (drops to 4/10): more mocks/positioning with zero advertiser money.
