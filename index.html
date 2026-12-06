@@ -3,15 +3,40 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Vitrine — Demo</title>
-    <meta http-equiv="refresh" content="0; url=./docs/mocks/2026-12-05-vitrine-v4-integrations/mock.html" />
+    <title>Vitrine — Mocks</title>
     <style>
-      body { font-family: ui-sans-serif, system-ui, sans-serif; margin: 40px; color: #1c1d1b; background: #f6f5f2; }
-      a { color: #3f5a4a; }
+      :root { --paper:#F6F5F2; --ink:#1C1E1B; --muted:#5F625D; --line:#D8D9D5; --moss:#2F5C4A; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.5 "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; }
+      main { max-width: 760px; margin: 56px auto; padding: 0 24px; }
+      .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+      h1 { font-size: 32px; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 8px; }
+      .lede { color: var(--muted); margin: 0 0 28px; max-width: 520px; }
+      .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+      .list li { border-bottom: 1px solid var(--line); }
+      .list a { display: flex; gap: 16px; align-items: baseline; padding: 14px 0; color: inherit; text-decoration: none; }
+      .list a:hover .name { color: var(--moss); }
+      .tag { font-size: 11px; color: #8A8D88; min-width: 42px; font-variant-numeric: tabular-nums; }
+      .name { font-weight: 600; }
+      .note { color: var(--muted); font-size: 13px; margin-left: auto; }
+      .section { margin-top: 28px; }
+      .section a { color: var(--moss); }
     </style>
   </head>
   <body>
-    <p>Opening Vitrine demo… <a href="./docs/mocks/2026-12-05-vitrine-v4-integrations/mock.html">Continue</a></p>
-    <p><a href="./docs/market-analysis.md">Market analysis</a></p>
+    <main>
+      <p class="eyebrow">Vitrine</p>
+      <h1>Mockups</h1>
+      <p class="lede">Curated ad network for digital products. Static demo screens, newest first.</p>
+      <ul class="list">
+        <li><a href="./docs/mocks/2026-12-06-vitrine-v7-ads-experience/mock.html"><span class="tag">v7</span><span class="name">Ads experience</span><span class="note">the ad in the wild, click to trial</span></a></li>
+        <li><a href="./docs/mocks/2026-12-06-vitrine-v6-client-app/mock.html"><span class="tag">v6</span><span class="name">Client app</span><span class="note">advertiser dashboard screens</span></a></li>
+        <li><a href="./docs/mocks/2026-12-06-vitrine-v5-readymag-demo/mock.html"><span class="tag">v5</span><span class="name">Readymag demo</span><span class="note">full campaign story</span></a></li>
+        <li><a href="./docs/mocks/2026-12-05-vitrine-v4-integrations/mock.html"><span class="tag">v4</span><span class="name">Integrations</span><span class="note">formats, placements, model</span></a></li>
+        <li><a href="./docs/mocks/2026-12-05-vitrine-v3-freemium/mock.html"><span class="tag">v3</span><span class="name">Freemium</span><span class="note">free entry, pay on live placement</span></a></li>
+        <li><a href="./docs/mocks/2026-12-05-vitrine-v2-full-demo/mock.html"><span class="tag">v2</span><span class="name">Full demo</span><span class="note">before/after, money flow</span></a></li>
+      </ul>
+      <p class="section"><a href="./docs/market-analysis.md">Market analysis</a> · <a href="./IDEA.md">Concept brief</a></p>
+    </main>
   </body>
 </html>
